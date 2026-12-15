@@ -6,6 +6,9 @@
   var weekStart = null;              // lundi de la semaine affichée (Date)
   var currentTeacher = localStorage.getItem("salles-tp-teacher") || "";
   var adminUnlocked = sessionStorage.getItem("salles-tp-admin") === "1";
+  var AUTH = !!(window.Auth && Auth.enabled);   // mode connecté (Supabase)
+  var member = null;                             // { email, teacher_id, is_admin }
+  if (AUTH) adminUnlocked = false;
   var DAYS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
   var MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 
@@ -128,6 +131,8 @@
       .map(function (t) { return '<option value="' + esc(t.id) + '">' + esc(t.name) + "</option>"; }).join("");
     if (!byId(S.teachers, currentTeacher)) currentTeacher = "";
     sel.value = currentTeacher;
+    sel.disabled = AUTH && !adminUnlocked;
+    sel.title = sel.disabled ? "Lié à votre compte (modifiable par l'administrateur)" : "";
   }
   function fillFilters() {
     var rf = $("#room-filter"), v = rf.value;
@@ -291,7 +296,7 @@
       return list.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === val ? " selected" : "") + ">" + esc(label(x)) + "</option>"; }).join("");
     };
     var html = "<h3>" + (editing ? "Modifier la réservation" : "Nouvelle réservation") + "</h3>" +
-      '<label class="field"><span>Professeur *</span><select name="teacherId" required><option value="">— Choisir —</option>' +
+      '<label class="field"><span>Professeur *</span><select name="teacherId" required' + (AUTH && !adminUnlocked ? " disabled" : "") + '><option value="">— Choisir —</option>' +
       opt(S.teachers.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }), tId, function (t) { return t.name; }) + "</select></label>" +
       '<div class="grid2"><label class="field"><span>Classe</span><input name="className" list="class-list" placeholder="ex. 2BAC PC 1" value="' + esc(pre.className || "") + '">' +
       '<datalist id="class-list"></datalist></label>' +
@@ -309,7 +314,7 @@
     openModal(html, function (val, form) {
       var f = form.elements;
       var cand = {
-        teacherId: f.teacherId.value, className: f.className.value.trim(), roomId: f.roomId.value,
+        teacherId: (AUTH && !adminUnlocked) ? (editing ? pre.teacherId : currentTeacher) : f.teacherId.value, className: f.className.value.trim(), roomId: f.roomId.value,
         date: f.date.value, slotId: f.slotId.value, activityId: f.activityId.value, note: f.note.value.trim()
       };
       var err = validate(cand, pre.id);
@@ -356,7 +361,7 @@
   }
 
   function validate(c, ignoreId) {
-    if (!c.teacherId) return "Choisissez le professeur.";
+    if (!c.teacherId) return AUTH && !adminUnlocked ? "Votre compte n'est lié à aucun professeur : demandez à l'administrateur." : "Choisissez le professeur.";
     if (!c.date) return "Choisissez une date.";
     if (!inYear(c.date)) return "La date est hors de l'année scolaire " + S.settings.year + ".";
     if (parse(c.date).getDay() === 0) return "Le dimanche est exclu du planning.";
@@ -557,10 +562,50 @@
     holidays: { title: "Vacances et jours fériés", cols: [{ f: "label", l: "Libellé" }, { f: "start", l: "Du", t: "date" }, { f: "end", l: "Au", t: "date" }], blank: function () { return { id: uid("h"), label: "Nouveau congé", start: todayIso(), end: todayIso() }; } },
     activities: { title: "Activités expérimentales", cols: [{ f: "title", l: "Titre" }, { f: "level", l: "Niveau", w: 80 }, { f: "subject", l: "Matière", w: 110 }, { f: "roomId", l: "Salle", t: "room" }, { f: "duration", l: "Durée (h)", t: "number", w: 80 }, { f: "materials", l: "Matériel" }], blank: function () { return { id: uid("a"), title: "Nouvelle activité", level: "TC", subject: "Physique", roomId: (S.rooms[0] || {}).id, duration: 2, materials: "" }; } }
   };
-  var adminTab = "teachers";
+  var adminTab = AUTH ? "members" : "teachers";
+
+  /* Membres autorisés (mode connecté) */
+  function renderMembers() {
+    var box = $("#members-box");
+    Store.listMembers().then(function (list) {
+      var tOpts = function (val) {
+        return '<option value="">— aucun —</option>' + S.teachers.slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
+          .map(function (t) { return '<option value="' + t.id + '"' + (t.id === val ? " selected" : "") + ">" + esc(t.name) + "</option>"; }).join("");
+      };
+      var html = '<div class="alert info" style="margin-bottom:10px">Seules les adresses de cette liste peuvent se connecter et voir la plateforme. ' +
+        "Ajoutez l'email d'un collègue, liez-le à son nom, puis envoyez-lui l'adresse du site : il crée son mot de passe avec « Créer mon compte ».</div>" +
+        '<div class="row"><input id="mb-email" type="email" placeholder="email@exemple.com" style="min-width:240px"><select id="mb-teacher">' + tOpts("") + "</select>" +
+        '<label class="check"><input type="checkbox" id="mb-admin"> Administrateur</label><button class="primary" id="mb-add">+ Autoriser</button></div>' +
+        '<table class="data"><thead><tr><th>Email</th><th>Professeur lié</th><th>Admin</th><th></th></tr></thead><tbody>' +
+        list.map(function (m, i) {
+          return "<tr><td>" + esc(m.email) + (m.email === Auth.email().toLowerCase() ? ' <span class="pill green">vous</span>' : "") + '</td><td><select data-mt="' + i + '">' + tOpts(m.teacher_id) + "</select></td>" +
+            '<td class="narrow"><input type="checkbox" data-ma="' + i + '"' + (m.is_admin ? " checked" : "") + '></td><td class="narrow"><button class="danger" data-md="' + i + '">Retirer</button></td></tr>';
+        }).join("") + "</tbody></table>";
+      box.className = ""; box.innerHTML = html;
+      var save = function (m, msg) { return Store.upsertMember(m).then(function () { toast(msg || "Enregistré"); renderMembers(); }).catch(onErr); };
+      $("#mb-add").onclick = function () {
+        var email = $("#mb-email").value.trim().toLowerCase();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast("Email invalide");
+        save({ email: email, teacher_id: $("#mb-teacher").value, is_admin: $("#mb-admin").checked }, email + " autorisé");
+      };
+      $all("[data-mt]", box).forEach(function (el) { el.onchange = function () { var m = list[+el.dataset.mt]; m.teacher_id = el.value; save(m); }; });
+      $all("[data-ma]", box).forEach(function (el) { el.onchange = function () { var m = list[+el.dataset.ma]; m.is_admin = el.checked; save(m); }; });
+      $all("[data-md]", box).forEach(function (el) {
+        el.onclick = function () {
+          var m = list[+el.dataset.md];
+          if (m.email === Auth.email().toLowerCase()) return toast("Vous ne pouvez pas retirer votre propre accès.");
+          if (confirm("Retirer l'accès de " + m.email + " ?")) Store.deleteMember(m.email).then(function () { toast("Accès retiré"); renderMembers(); }).catch(onErr);
+        };
+      });
+    }).catch(function (e) { box.textContent = "Impossible de charger les membres : " + e.message; });
+  }
 
   function renderAdmin() {
     var v = $("#view-admin");
+    if (AUTH && !adminUnlocked) {
+      v.innerHTML = '<h2>Gestion</h2><div class="card" style="max-width:480px">Espace réservé aux administrateurs de la plateforme.</div>';
+      return;
+    }
     if (!adminUnlocked) {
       v.innerHTML = '<h2>Gestion</h2><div class="card" style="max-width:420px"><p>Espace réservé à l\'administration de la plateforme.</p>' +
         '<div class="row"><input type="password" id="pin" placeholder="Code de gestion" autocomplete="off"><button class="primary" id="unlock">Déverrouiller</button></div>' +
@@ -572,17 +617,20 @@
       $("#unlock").onclick = go; $("#pin").onkeydown = function (e) { if (e.key === "Enter") go(); };
       return;
     }
-    var tabs = Object.keys(EDITORS).concat(["settings", "data"]);
-    var names = { settings: "Paramètres", data: "Données" };
-    var html = '<h2>Gestion <button id="lock" style="font-size:13px;margin-left:8px">Verrouiller</button></h2><div class="row">' +
+    var tabs = (AUTH ? ["members"] : []).concat(Object.keys(EDITORS), ["settings", "data"]);
+    if (!AUTH && adminTab === "members") adminTab = "teachers";
+    var names = { settings: "Paramètres", data: "Données", members: "Membres (accès)" };
+    var html = '<h2>Gestion' + (AUTH ? "" : ' <button id="lock" style="font-size:13px;margin-left:8px">Verrouiller</button>') + '</h2><div class="row">' +
       tabs.map(function (k) { return '<button data-at="' + k + '"' + (k === adminTab ? ' class="primary"' : "") + ">" + esc(names[k] || EDITORS[k].title) + "</button>"; }).join("") + "</div>";
-    if (EDITORS[adminTab]) html += editorHtml(adminTab);
+    if (adminTab === "members") html += '<div id="members-box" class="muted">Chargement des membres…</div>';
+    else if (EDITORS[adminTab]) html += editorHtml(adminTab);
     else if (adminTab === "settings") html += settingsHtml();
     else html += dataHtml();
     v.innerHTML = html;
-    $("#lock").onclick = function () { adminUnlocked = false; sessionStorage.removeItem("salles-tp-admin"); renderAdmin(); };
+    if ($("#lock")) $("#lock").onclick = function () { adminUnlocked = false; sessionStorage.removeItem("salles-tp-admin"); renderAdmin(); };
     $all("[data-at]", v).forEach(function (b) { b.onclick = function () { adminTab = b.dataset.at; renderAdmin(); }; });
-    if (EDITORS[adminTab]) bindEditor(adminTab);
+    if (adminTab === "members") renderMembers();
+    else if (EDITORS[adminTab]) bindEditor(adminTab);
     else if (adminTab === "settings") bindSettings();
     else bindData();
   }
@@ -646,17 +694,17 @@
     return '<div class="card" style="max-width:560px">' +
       '<label class="field"><span>Établissement</span><input id="st-school" value="' + esc(s.schoolName) + '"></label>' +
       '<div class="grid2"><label class="field"><span>Année scolaire</span><input id="st-year" value="' + esc(s.year) + '"></label>' +
-      '<label class="field"><span>Code de gestion</span><input id="st-pin" value="' + esc(s.adminPin) + '"></label></div>' +
+      (AUTH ? '<span></span>' : '<label class="field"><span>Code de gestion</span><input id="st-pin" value="' + esc(s.adminPin) + '"></label>') + '</div>' +
       '<div class="grid2"><label class="field"><span>Début de l\'année</span><input type="date" id="st-start" value="' + s.yearStart + '"></label>' +
       '<label class="field"><span>Fin de l\'année</span><input type="date" id="st-end" value="' + s.yearEnd + '"></label></div>' +
       '<label class="check" style="margin:8px 0"><input type="checkbox" id="st-sat"' + (s.saturdayAfternoon ? " checked" : "") + "> Ouvrir le samedi après-midi</label>" +
       '<div class="modal-actions"><button class="primary" id="st-save">Enregistrer</button></div></div>' +
-      '<p class="muted">Mode de stockage : <b>' + (Store.mode === "supabase" ? "partagé (Supabase)" : "local (ce navigateur uniquement)") + "</b></p>";
+      '<p class="muted">Mode de stockage : <b>' + (Store.mode === "supabase" ? "partagé (Supabase), accès par connexion email" : "local (ce navigateur uniquement)") + "</b></p>";
   }
   function bindSettings() {
     $("#st-save").onclick = function () {
       Object.assign(S.settings, {
-        schoolName: $("#st-school").value, year: $("#st-year").value, adminPin: $("#st-pin").value || S.settings.adminPin,
+        schoolName: $("#st-school").value, year: $("#st-year").value, adminPin: ($("#st-pin") && $("#st-pin").value) || S.settings.adminPin,
         yearStart: $("#st-start").value, yearEnd: $("#st-end").value, saturdayAfternoon: $("#st-sat").checked
       });
       persistConfig(); afterConfigChange(); toast("Paramètres enregistrés");
@@ -737,17 +785,83 @@
     Store.load().then(function (data) { S = data; afterConfigChange(); }).catch(function () {});
   }
 
-  Store.load().then(function (data) {
-    S = data;
-    bind();
-    fillTeacherSelect(); fillFilters();
-    weekStart = monday(initialWeek());
-    var h = location.hash.replace("#", "");
-    showView(EDITORS[h] || !h || !$("#view-" + h) ? "planning" : h);
-    if (Store.mode === "supabase") setInterval(refreshFromStore, 30000);
-    else window.addEventListener("storage", refreshFromStore);
-    if (!currentTeacher) toast("Choisissez votre nom en haut à droite pour réserver plus vite");
-  }).catch(function (e) {
-    document.body.innerHTML = '<div class="card" style="margin:40px auto;max-width:520px"><h3>Impossible de charger les données</h3><p>' + esc(e.message) + "</p></div>";
-  });
+  function start() {
+    return Store.load().then(function (data) {
+      S = data;
+      if (!start.bound) { bind(); start.bound = true; }
+      fillTeacherSelect(); fillFilters();
+      weekStart = monday(initialWeek());
+      var h = location.hash.replace("#", "");
+      showView(EDITORS[h] || !h || !$("#view-" + h) ? "planning" : h);
+      if (Store.mode === "supabase") setInterval(refreshFromStore, 30000);
+      else window.addEventListener("storage", refreshFromStore);
+      if (!currentTeacher) toast(AUTH ? "Votre compte n'est lié à aucun professeur : demandez à l'administrateur" : "Choisissez votre nom en haut à droite pour réserver plus vite");
+    }).catch(function (e) {
+      document.body.innerHTML = '<div class="card" style="margin:40px auto;max-width:520px"><h3>Impossible de charger les données</h3><p>' + esc(e.message) + "</p></div>";
+    });
+  }
+
+  /* ---------------- connexion par email ---------------- */
+  function authScreen(mode, msg, isErr) {
+    var el = $("#auth");
+    var titles = { login: "Connexion", signup: "Créer mon compte", forgot: "Mot de passe oublié", reset: "Nouveau mot de passe", denied: "Accès non autorisé" };
+    var html = '<div class="auth-card"><div class="auth-logo">🧪</div><h2>Salles de TP</h2><p class="muted">Plateforme réservée aux enseignants autorisés</p><h3>' + titles[mode] + "</h3>";
+    if (msg) html += '<div class="alert ' + (isErr ? "err" : "ok") + '">' + esc(msg) + "</div>";
+    if (mode === "denied") {
+      html += "<p>Le compte <b>" + esc(Auth.email()) + "</b> n'est pas (encore) dans la liste des membres. Demandez à l'administrateur d'ajouter votre email dans Gestion → Membres, puis reconnectez-vous.</p>" +
+        '<div class="modal-actions"><button id="au-retry" class="primary">Réessayer</button><button id="au-out">Se déconnecter</button></div>';
+    } else {
+      html += '<form id="au-form">' +
+        (mode !== "reset" ? '<label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>' : "") +
+        (mode !== "forgot" ? '<label class="field"><span>' + (mode === "login" ? "Mot de passe" : "Choisissez un mot de passe (6 caractères min.)") + '</span><input type="password" name="password" required minlength="6" autocomplete="' + (mode === "login" ? "current-password" : "new-password") + '"></label>' : "") +
+        '<button class="primary" style="width:100%;margin-top:6px">' + { login: "Se connecter", signup: "Créer mon compte", forgot: "Recevoir un lien par email", reset: "Enregistrer" }[mode] + "</button></form>" +
+        '<div class="auth-links">' +
+        (mode === "login" ? '<a href="#" data-m="signup">Première visite ? Créer mon compte</a><a href="#" data-m="forgot">Mot de passe oublié</a>' : "") +
+        (mode === "signup" || mode === "forgot" ? '<a href="#" data-m="login">J\'ai déjà un compte</a>' : "") + "</div>";
+    }
+    el.innerHTML = html + "</div>"; el.hidden = false;
+    $all("[data-m]", el).forEach(function (a) { a.onclick = function (e) { e.preventDefault(); authScreen(a.dataset.m); }; });
+    if (mode === "denied") {
+      $("#au-retry").onclick = afterLogin;
+      $("#au-out").onclick = function () { Auth.signOut(); authScreen("login"); };
+      return;
+    }
+    var f = $("#au-form");
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var email = f.email ? f.email.value.trim().toLowerCase() : "", pw = f.password ? f.password.value : "";
+      var btn = f.querySelector("button"); btn.disabled = true;
+      var p = mode === "login" ? Auth.signIn(email, pw).then(afterLogin)
+        : mode === "signup" ? Auth.signUp(email, pw).then(function (d) {
+          if (d.access_token) return afterLogin();
+          authScreen("login", "Compte créé. Ouvrez l'email de confirmation reçu, cliquez sur le lien, puis connectez-vous.");
+        })
+        : mode === "forgot" ? Auth.recover(email).then(function () { authScreen("login", "Si ce compte existe, un email avec un lien de réinitialisation a été envoyé."); })
+        : Auth.setPassword(pw).then(function () { toast("Mot de passe modifié"); return afterLogin(); });
+      p.catch(function (err) { btn.disabled = false; authScreen(mode, err.message, true); });
+    };
+  }
+
+  function afterLogin() {
+    return Store.me().then(function (m) {
+      if (!m) return authScreen("denied");
+      member = m;
+      adminUnlocked = !!m.is_admin;
+      currentTeacher = m.teacher_id || "";
+      if (adminUnlocked && localStorage.getItem("salles-tp-teacher")) currentTeacher = localStorage.getItem("salles-tp-teacher");
+      $("#auth").hidden = true;
+      $("#user-box").hidden = false;
+      $("#user-email").textContent = m.email + (m.is_admin ? " · admin" : "");
+      return start();
+    }).catch(function (e) { authScreen("login", e.message, true); });
+  }
+
+  if (!AUTH) { start(); return; }
+  $("#logout").onclick = function () { Auth.signOut(); location.reload(); };
+  Auth.consumeRedirect().then(function (r) {
+    if (r && r.error) return authScreen("login", r.error, true);
+    if (r && r.type === "recovery") return authScreen("reset");
+    if (Auth.hasSession()) return afterLogin();
+    authScreen("login");
+  }).catch(function (e) { authScreen("login", e.message, true); });
 })();

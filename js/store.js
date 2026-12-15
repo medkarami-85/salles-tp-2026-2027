@@ -19,18 +19,24 @@
 
   function sb(path, opts) {
     opts = opts || {};
-    var headers = {
-      apikey: cfg.anonKey,
-      Authorization: "Bearer " + cfg.anonKey,
-      "Content-Type": "application/json"
-    };
-    if (opts.prefer) headers.Prefer = opts.prefer;
-    return fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/" + path, {
-      method: opts.method || "GET",
-      headers: headers,
-      body: opts.body ? JSON.stringify(opts.body) : undefined
+    return Auth.token().then(function (token) {
+      var headers = {
+        apikey: cfg.anonKey,
+        Authorization: "Bearer " + token,
+        "Content-Type": "application/json"
+      };
+      if (opts.prefer) headers.Prefer = opts.prefer;
+      return fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/" + path, {
+        method: opts.method || "GET",
+        headers: headers,
+        body: opts.body ? JSON.stringify(opts.body) : undefined
+      });
     }).then(function (r) {
-      if (!r.ok) return r.text().then(function (t) { throw new Error("Supabase " + r.status + " : " + t); });
+      if (!r.ok) return r.text().then(function (t) {
+        var msg = t; try { msg = JSON.parse(t).message || t; } catch (e) {}
+        if (r.status === 401 || r.status === 403 || /row-level security/i.test(msg)) msg = "Action non autorisée pour votre compte.";
+        throw new Error(msg);
+      });
       return r.status === 204 ? null : r.text().then(function (t) { return t ? JSON.parse(t) : null; });
     });
   }
@@ -61,7 +67,7 @@
         var conf = res[0] && res[0][0] ? res[0][0].value : null;
         var state = conf ? conf : splitConfig(window.SEED);
         state.reservations = (res[1] || []).map(function (row) { return row.data; });
-        if (!conf) return Remote.saveConfig(state).then(function () { return state; });
+        if (!conf) return Remote.saveConfig(state).catch(function () {}).then(function () { return state; });
         return state;
       });
     },
@@ -82,6 +88,15 @@
     deleteReservation: function (state, id) {
       return sb("reservations?id=eq." + encodeURIComponent(id), { method: "DELETE" });
     },
+    /* Membre connecté : { email, teacher_id, is_admin } ou null s'il n'est pas autorisé. */
+    me: function () {
+      return sb("membres?select=*&email=eq." + encodeURIComponent(Auth.email().toLowerCase())).then(function (rows) { return rows && rows[0] ? rows[0] : null; });
+    },
+    listMembers: function () { return sb("membres?select=*&order=email.asc"); },
+    upsertMember: function (m) {
+      return sb("membres", { method: "POST", prefer: "resolution=merge-duplicates", body: [{ email: m.email.trim().toLowerCase(), teacher_id: m.teacher_id || null, is_admin: !!m.is_admin }] });
+    },
+    deleteMember: function (email) { return sb("membres?email=eq." + encodeURIComponent(email), { method: "DELETE" }); },
     saveAll: function (state) {
       var rows = state.reservations.map(function (r) { return { id: r.id, data: r, created_at: r.createdAt }; });
       return Remote.saveConfig(state)

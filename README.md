@@ -19,16 +19,29 @@ Site statique (HTML, CSS, JavaScript), sans installation : il suffit d'ouvrir `i
 - **Les salles** : équipement, capacité, taux d'occupation de la semaine, prochaine séance.
 - **Activités expérimentales** : catalogue par niveau ; « Réserver pour cette activité » choisit automatiquement la salle conseillée.
 - **Répartition** : professeurs et classes attribuées, accès direct au planning de chacun.
-- **Gestion** (protégée par code, initialement `2026`, à changer dans Paramètres) : professeurs, attributions (avec import par copier-coller), salles, créneaux, vacances, activités, paramètres de l'année, sauvegarde / restauration JSON, nettoyage.
+- **Gestion** (administrateurs ; en mode local : code `2026`) : membres autorisés, professeurs, attributions (avec import par copier-coller), salles, créneaux, vacances, activités, paramètres de l'année, sauvegarde / restauration JSON, nettoyage.
 
-## Partager les données entre tous les enseignants
+## Mise en ligne privée (connexion par email)
 
-Par défaut, les données sont enregistrées **dans le navigateur** (chaque ordinateur a les siennes). Pour un planning commun :
+La plateforme n'est accessible qu'aux collègues dont l'email a été autorisé. Les données sont partagées et protégées côté serveur (Supabase, règles de sécurité « row level security »). Le dépôt GitHub reste privé.
 
-1. Créer un projet gratuit sur [supabase.com](https://supabase.com).
-2. Dans *SQL Editor*, exécuter le contenu de `supabase.sql`.
-3. Dans *Project Settings → API*, copier l'URL du projet et la clé `anon public` dans `js/config.js`.
-4. Pousser la modification : tout le monde voit les mêmes réservations (rafraîchissement automatique toutes les 30 s).
+### 1. Base de données et comptes : Supabase (gratuit)
+1. Créer un compte sur [supabase.com](https://supabase.com), puis *New project* (région Europe).
+2. *SQL Editor → New query* : coller `supabase.sql`, **remplacer `VOTRE_EMAIL@exemple.com` par votre email**, puis *Run*.
+3. *Project Settings → API* : copier la *Project URL* et la clé *anon public* dans `js/config.js`. Cette clé est publique par conception : sans compte autorisé, elle ne donne accès à rien.
+
+### 2. Hébergement : Netlify (gratuit, accepte les dépôts privés)
+1. Créer un compte sur [netlify.com](https://www.netlify.com) avec GitHub.
+2. *Add new site → Import an existing project → GitHub* → choisir `salles-tp-2026-2027`. Aucun réglage à changer (`netlify.toml` est fourni) → *Deploy*.
+3. Optionnel : *Site configuration → Change site name* (ex. `salles-tp-lm6e` → `https://salles-tp-lm6e.netlify.app`).
+4. Dans Supabase, *Authentication → URL Configuration* : mettre cette adresse dans *Site URL* (pour que les liens de confirmation et de mot de passe oublié reviennent sur le site).
+
+### 3. Ajouter les collègues
+Se connecter (première fois : « Créer mon compte » avec l'email mis dans le SQL) → **Gestion → Membres** → saisir l'email du collègue, choisir son nom, *Autoriser*. Le collègue ouvre le site, clique « Créer mon compte », confirme l'email reçu, puis se connecte.
+
+Droits : chaque enseignant réserve et annule **ses** séances ; les administrateurs gèrent tout (membres, salles, créneaux, vacances, activités, réservations des autres).
+
+> Sans `js/config.js` renseigné, le site fonctionne en mode local (données dans le navigateur, code de gestion `2026`).
 
 ## À vérifier
 
