@@ -6,11 +6,13 @@
   var weekStart = null;              // lundi de la semaine affichée (Date)
   var currentTeacher = localStorage.getItem("salles-tp-teacher") || "";
   var adminUnlocked = sessionStorage.getItem("salles-tp-admin") === "1";
-  var AUTH = !!(window.Auth && Auth.enabled);   // mode connecté (Supabase)
-  var member = null;                             // { email, teacher_id, is_admin }
-  if (AUTH) adminUnlocked = false;
+  var SHARED = Store.mode === "github";          // planning partagé, stocké dans GitHub
   var DAYS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
   var MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+
+  var COURS = { id: "cours", name: "Salle de cours", icon: "▭", color: "#64748b" }; // séance hors laboratoire
+  var LEVELS = [["tcs", "TCS"], ["1sm", "1SM"], ["1stem", "1STEM"], ["1sexp", "1S.EXP"], ["2smab", "2SMAB"], ["2pc", "2PC"], ["2stem", "2STEM"]];
+  var MAX_PDF = 20 * 1048576;
 
   /* ---------------- utilitaires ---------------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -36,6 +38,20 @@
     return Math.ceil(((t - y0) / 86400000 + 1) / 7);
   }
   function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function roomOf(id) { return id === COURS.id ? COURS : byId(S.rooms, id) || { id: id, name: "Salle retirée", icon: "?", color: "#94a3b8" }; }
+  function topicOf(r) { return r.withoutTp ? "Occupation de la salle sans TP" : r.topic || (r.roomId === COURS.id ? "Salle de cours" : "TP non précisé"); }
+  function fold(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function hay(r) { return fold([teacherName(r.teacherId), r.className, topicOf(r), r.note, roomOf(r.roomId).name].join(" ")); }
+  function fileLink(f, label) {
+    if (!f || !/^https:\/\//.test(f.url)) return "";
+    return '<a class="pdf" target="_blank" rel="noopener noreferrer" href="' + esc(f.url) + '" title="' + esc(f.name) + '">📄 ' + esc(label || f.name) + "</a>";
+  }
+  function levelName(id) { var l = LEVELS.filter(function (x) { return x[0] === id; })[0]; return l ? l[1] : id; }
+  function fileSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(n / 1024)) + " Ko"; }
+  function pdfError(f) {
+    if (!/\.pdf$/i.test(f.name)) return "Seuls les fichiers PDF sont acceptés.";
+    return f.size > MAX_PDF ? "Le PDF dépasse 20 Mo." : null;
+  }
   function teacherName(id) { var t = byId(S.teachers, id); return t ? t.name : "?"; }
   function shortName(id) {
     var n = teacherName(id).split(/\s+/);
@@ -43,14 +59,14 @@
     return (up.length ? up.join(" ") : n[n.length - 1]);
   }
   function slotById(id) { return byId(S.slots, id); }
-  function toast(msg) {
-    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  function toast(msg, isErr) {
+    var t = $("#toast"); t.textContent = msg; t.classList.toggle("err", !!isErr); t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, isErr ? 6000 : 2600);
   }
-  function holidayOn(dateIso) {
+  function holidayOn(dateIso, tentative) { // fermé seulement si la date est confirmée
     for (var i = 0; i < S.holidays.length; i++) {
       var h = S.holidays[i];
-      if (dateIso >= h.start && dateIso <= (h.end || h.start)) return h;
+      if (!!h.tentative === !!tentative && dateIso >= h.start && dateIso <= (h.end || h.start)) return h;
     }
     return null;
   }
@@ -67,27 +83,62 @@
   function activeRes() { return S.reservations.filter(function (r) { return r.status !== "annulée"; }); }
 
   /* ---------------- persistance ---------------- */
-  function persistConfig() { return Store.saveConfig(S).catch(onErr); }
-  function persistRes(r) { return Store.upsertReservation(S, r).catch(onErr); }
-  function persistDelete(id) { return Store.deleteReservation(S, id).catch(onErr); }
-  function onErr(e) { console.error(e); toast("Erreur d'enregistrement : " + e.message); }
+  function persistConfig() { return Store.saveConfig(S); }
+  function onErr(e) {
+    console.error(e); toast("Non enregistré : " + e.message, true);
+    if (e.code === 401) { Store.setKey(""); renderAccess(); }
+    if (SHARED) refreshFromStore(true); // réaffiche l'état réellement enregistré
+  }
+  function saved(p, msg) { return p.then(function () { if (msg) toast(msg); }).catch(onErr); }
+
+  /* ---------------- accès : lecture publique, écriture avec la clé ---------------- */
+  function renderAccess() {
+    var b = $("#access"), ok = Store.canWrite();
+    b.hidden = !SHARED;
+    b.classList.toggle("on", ok);
+    b.textContent = ok ? "✓ Réservation activée" : "🔑 Activer la réservation";
+    b.title = ok ? "Clé enregistrée dans ce navigateur (cliquez pour la gérer)" : "Consultation libre ; une clé est nécessaire pour réserver";
+  }
+  function needKey(then) {
+    if (Store.canWrite()) return false;
+    openKeyForm(then); return true;
+  }
+  function openKeyForm(then) {
+    var has = Store.canWrite();
+    openModal("<h3>Clé d'accès enseignant</h3>" +
+      '<p class="muted" style="margin:0">Le planning est consultable par tous. Pour réserver ou modifier, collez la clé fournie par l\'administrateur : une seule fois par appareil.</p>' +
+      '<label class="field"><span>Clé d\'accès</span><input type="password" name="key" autocomplete="off" placeholder="github_pat_…"></label>' +
+      '<div id="key-msg" class="alert info">' + (has ? "Une clé est déjà enregistrée sur cet appareil." : "La clé reste dans ce navigateur.") + "</div>" +
+      '<div class="modal-actions">' + (has ? '<button class="danger" value="forget">Oublier la clé</button>' : "") +
+      '<button value="cancel">Fermer</button><button class="primary" value="save">Activer</button></div>', function (val, form) {
+      if (val === "forget") { Store.setKey(""); renderAccess(); toast("Clé retirée de cet appareil"); return true; }
+      var k = form.elements.key.value.trim(), m = $("#key-msg");
+      if (!k) { m.className = "alert err"; m.textContent = "Collez la clé d'accès."; return false; }
+      m.className = "alert info"; m.textContent = "Vérification…";
+      activateKey(k).then(function () { $("#modal").close(); if (then) then(); })
+        .catch(function (e) { m.className = "alert err"; m.textContent = e.message; });
+      return false;
+    });
+  }
+  function activateKey(k) {
+    return Store.checkKey(k).then(function () {
+      Store.setKey(k); renderAccess(); toast("Réservation activée sur cet appareil");
+      return refreshFromStore(true);
+    });
+  }
 
   /* ---------------- chevauchements ---------------- */
   function computeConflicts() {
     var groups = {}, out = [];
     activeRes().forEach(function (r) {
-      ["room:" + r.roomId, "teacher:" + r.teacherId, r.className ? "class:" + r.className.trim().toLowerCase() : null]
-        .forEach(function (k) {
-          if (!k) return;
-          var key = r.date + "|" + r.slotId + "|" + k;
-          (groups[key] = groups[key] || []).push(r);
-        });
+      if (r.roomId === COURS.id) return;
+      var key = r.date + "|" + r.slotId + "|" + r.roomId;
+      (groups[key] = groups[key] || []).push(r);
     });
     Object.keys(groups).forEach(function (key) {
       var g = groups[key];
       if (g.length > 1) {
-        var kind = key.split("|")[2].split(":")[0];
-        out.push({ kind: kind, date: g[0].date, slotId: g[0].slotId, items: g });
+        out.push({ date: g[0].date, slotId: g[0].slotId, items: g });
       }
     });
     out.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
@@ -99,15 +150,8 @@
     return set;
   }
   function findClash(cand, ignoreId) {
-    var msgs = [];
-    activeRes().forEach(function (r) {
-      if (r.id === ignoreId || r.date !== cand.date || r.slotId !== cand.slotId) return;
-      if (r.roomId === cand.roomId) msgs.push("La salle " + byId(S.rooms, r.roomId).name + " est déjà prise par " + teacherName(r.teacherId) + (r.className ? " (" + r.className + ")" : ""));
-      else if (r.teacherId === cand.teacherId) msgs.push(teacherName(r.teacherId) + " a déjà une réservation en " + byId(S.rooms, r.roomId).name);
-      else if (cand.className && r.className && r.className.trim().toLowerCase() === cand.className.trim().toLowerCase())
-        msgs.push("La classe " + r.className + " est déjà en " + byId(S.rooms, r.roomId).name + " avec " + teacherName(r.teacherId));
-    });
-    return msgs;
+    if (cand.roomId === COURS.id) return [];
+    return activeRes().filter(function (r) { return r.id !== ignoreId && r.date === cand.date && r.slotId === cand.slotId && r.roomId === cand.roomId; });
   }
 
   /* ---------------- navigation ---------------- */
@@ -119,8 +163,8 @@
   }
   function render(name) {
     name = name || ($(".tabs button.active") || {}).dataset.view || "planning";
-    var n = computeConflicts().length, b = $("#conflict-badge");
-    b.hidden = n === 0; b.textContent = n;
+    var tIso = todayIso(), n = computeConflicts().filter(function (c) { return c.date >= tIso; }).length, b = $("#conflict-badge");
+    b.hidden = n === 0; b.textContent = n; b.title = "Chevauchements à venir";
     ({ planning: renderPlanning, conflicts: renderConflicts, reservations: renderReservations, rooms: renderRooms,
       activities: renderActivities, teachers: renderTeachers, admin: renderAdmin })[name]();
   }
@@ -131,8 +175,6 @@
       .map(function (t) { return '<option value="' + esc(t.id) + '">' + esc(t.name) + "</option>"; }).join("");
     if (!byId(S.teachers, currentTeacher)) currentTeacher = "";
     sel.value = currentTeacher;
-    sel.disabled = AUTH && !adminUnlocked;
-    sel.title = sel.disabled ? "Lié à votre compte (modifiable par l'administrateur)" : "";
   }
   function fillFilters() {
     var rf = $("#room-filter"), v = rf.value;
@@ -149,18 +191,15 @@
   }
 
   /* ---------------- PLANNING (plein écran, sans défilement) ---------------- */
-  function renderPlanning() {
-    var grid = $("#week-grid");
-    var roomFilter = $("#room-filter").value;
-    var mineOnly = $("#mine-only").checked && currentTeacher;
-    var rooms = roomFilter ? S.rooms.filter(function (r) { return r.id === roomFilter; }) : S.rooms;
-    var slots = S.slots.slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; });
-    var days = DAYS.map(function (n, i) { return iso(addDays(weekStart, i)); });
-    var tIso = todayIso();
-    var conflicts = conflictIds();
+  function sortedSlots() { return S.slots.slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; }); }
 
-    // Index des réservations de la semaine
-    var idx = {}, weekCount = 0;
+  /* Remplit une grille pour la semaine du lundi donné ; renvoie les statistiques. */
+  function buildGrid(grid, start, o) {
+    var rooms = o.room ? S.rooms.filter(function (r) { return r.id === o.room; }) : S.rooms;
+    var rows = o.room ? rooms : rooms.concat([COURS]);
+    var slots = sortedSlots();
+    var days = DAYS.map(function (n, i) { return iso(addDays(start, i)); });
+    var tIso = todayIso(), q = fold(o.q), idx = {}, weekCount = 0;
     activeRes().forEach(function (r) {
       if (r.date < days[0] || r.date > days[5]) return;
       weekCount++;
@@ -168,61 +207,79 @@
       (idx[k] = idx[k] || []).push(r);
     });
 
-    // Gabarit : 2 colonnes d'étiquettes + 6 jours ; 1 ligne d'en-tête + salles × créneaux
-    grid.style.gridTemplateColumns = "minmax(90px, 9%) 52px repeat(6, minmax(0, 1fr))";
-    grid.style.gridTemplateRows = "auto repeat(" + (rooms.length * slots.length) + ", minmax(0, 1fr))";
-
+    // Lignes : en-tête + salles × créneaux, à parts égales de la hauteur disponible.
+    grid.style.gridTemplateRows = "auto repeat(" + (rows.length * slots.length) + ", minmax(0, 1fr))";
     var html = ['<div class="corner" style="grid-column: span 2">Salle / créneau</div>'];
-    days.forEach(function (d) {
-      var h = holidayOn(d);
-      var cls = "gh" + (d === tIso ? " today" : "") + (h ? " off" : "");
-      html.push('<div class="' + cls + '">' + DAYS[(parse(d).getDay() + 6) % 7] + " <small>" + fmt(d) + "</small>" +
-        (h ? '<span class="hol" title="' + esc(h.label) + '">' + esc(h.label) + "</span>" : "") + "</div>");
+    days.forEach(function (d, i) {
+      var h = holidayOn(d), t = h ? null : holidayOn(d, true);
+      html.push('<div class="gh' + (d === tIso ? " today" : "") + (h ? " off" : "") + '"><span>' + DAYS[i].slice(0, 3) + "<i>" + DAYS[i].slice(3) + "</i></span> <small>" + fmt(d) + "</small>" +
+        (h ? '<span class="hol" title="' + esc(h.label) + '">' + esc(h.label) + "</span>" : "") +
+        (t ? '<span class="hol maybe" title="Date à confirmer : les réservations restent ouvertes">' + esc(t.label) + " (à confirmer)</span>" : "") + "</div>");
     });
-
     var total = 0, used = 0;
-    rooms.forEach(function (room) {
+    rows.forEach(function (room) {
       slots.forEach(function (slot, si) {
         var first = si === 0 ? " first" : "";
-        if (si === 0) {
-          html.push('<div class="room-label" style="grid-row: span ' + slots.length + '; border-left: 4px solid ' + esc(room.color) + '">' +
-            '<span class="ri" style="color:' + esc(room.color) + '">' + esc(room.icon) + '</span><span class="rn">' + esc(room.name) +
-            '<span class="rs">Salle de TP</span></span></div>');
-        }
-        html.push('<div class="slot-label' + first + '" title="' + esc(slot.start + " – " + slot.end) + '">' + esc(slot.start) + "</div>");
+        if (si === 0) html.push('<div class="room-label" style="grid-row: span ' + slots.length + "; --rc:" + esc(room.color) + '" title="' + esc(room.name) + '">' +
+          '<span class="ri">' + esc(room.icon) + '</span><span class="rn">' + esc(room.name) + "</span></div>");
+        html.push('<div class="slot-label' + first + '" title="' + esc(slot.start + " – " + slot.end) + '"><b>' + esc(slot.label) + "</b><small>" + esc(slot.start + "–" + slot.end) + "</small></div>");
         days.forEach(function (d) {
           var hol = holidayOn(d), dis = slotDisabled(d, slot);
           var list = idx[d + "|" + slot.id + "|" + room.id] || [];
-          var cls = "cell" + first + (hol ? " holiday" : "") + (dis ? " disabled" : "") + (d < tIso ? " past" : "") + (d === tIso ? " today-col" : "");
-          if (!hol && !dis) { total++; if (list.length) used++; }
-          var inner = "";
-          if (list.length) {
-            var r = list[0];
+          if (!hol && !dis && room !== COURS) { total++; if (list.length) used++; }
+          var inner = list.map(function (r) {
             var mine = r.teacherId === currentTeacher;
-            var act = r.activityId ? byId(S.activities, r.activityId) : null;
-            var tip = teacherName(r.teacherId) + (r.className ? " · " + r.className : "") + (act ? "\n" + act.title : "") + (r.note ? "\n" + r.note : "");
-            inner = '<div class="res' + (mine ? " mine" : "") + (conflicts[r.id] ? " conflict" : "") + (mineOnly && !mine ? " dim" : "") +
-              '" style="--rc:' + esc(room.color) + '" title="' + esc(tip) + '">' +
-              (r.className ? '<span class="rc">' + esc(r.className) + "</span>" : "") +
-              '<span class="rt">' + esc(shortName(r.teacherId)) + "</span>" +
-              (list.length > 1 ? '<span class="more">+' + (list.length - 1) + "</span>" : "") + "</div>";
-          }
-          html.push('<div class="' + cls + '" data-date="' + d + '" data-slot="' + esc(slot.id) + '" data-room="' + esc(room.id) + '"' +
-            (hol ? ' title="' + esc(hol.label) + '"' : "") + ">" + inner + "</div>");
+            var dim = (o.mine && !mine) || (q && hay(r).indexOf(q) < 0);
+            return '<div class="res' + (mine ? " mine" : "") + (list.length > 1 && room !== COURS ? " conflict" : "") + (r.withoutTp ? " notp" : "") + (dim ? " dim" : "") +
+              '" style="--rc:' + esc(room.color) + '" title="' + esc(teacherName(r.teacherId) + (r.className ? " · " + r.className : "") + "\n" + topicOf(r) + (r.note ? "\n" + r.note : "") + (r.file ? "\n📄 " + r.file.name : "")) + '">' +
+              '<div class="l1"><span class="rc">' + esc(r.className) + '</span> <span class="rt">' + esc(shortName(r.teacherId)) + "</span>" + (r.file ? '<span class="att">📄</span>' : "") + "</div>" +
+              '<div class="l2">' + esc(topicOf(r)) + "</div></div>";
+          }).join("");
+          html.push('<div class="cell' + first + (hol ? " holiday" : "") + (dis ? " disabled" : "") + (d < tIso ? " past" : "") + (d === tIso ? " today-col" : "") + (room === COURS ? " cours" : "") +
+            '" data-date="' + d + '" data-slot="' + esc(slot.id) + '" data-room="' + esc(room.id) + '"' + (hol ? ' title="' + esc(hol.label) + '"' : "") + ">" + inner + "</div>");
         });
       });
     });
     grid.innerHTML = html.join("");
+    return { days: days, count: weekCount, total: total, used: used };
+  }
 
-    $("#week-label").textContent = "Semaine du " + fmt(days[0]) + " au " + fmt(days[5]) + " " + parse(days[5]).getFullYear();
+  function weekTitle(days) { return "Semaine du " + fmt(days[0]) + " au " + fmt(days[5]) + " " + parse(days[5]).getFullYear(); }
+
+  function renderPlanning() {
+    var g = buildGrid($("#week-grid"), weekStart, { room: $("#room-filter").value, mine: $("#mine-only").checked && currentTeacher, q: $("#search").value.trim() });
+    var days = g.days, weekCount = g.count, total = g.total, used = g.used, tIso = todayIso();
+
+    $("#week-label").textContent = weekTitle(days);
     $("#week-number").textContent = "S" + weekNumber(weekStart);
     $("#goto-date").value = days[0];
     $("#stat-week").textContent = weekCount;
     $("#stat-rate").textContent = total ? Math.round(100 * used / total) + "%" : "—";
     var next = currentTeacher ? activeRes().filter(function (r) { return r.teacherId === currentTeacher && r.date >= tIso; }).sort(sortRes)[0] : null;
     $("#stat-next").innerHTML = currentTeacher
-      ? (next ? "Prochaine : <b>" + esc(fmt(next.date) + " " + (slotById(next.slotId) || {}).start + " · " + byId(S.rooms, next.roomId).name) + "</b>" : "Aucune réservation à venir")
+      ? (next ? "Prochaine : <b>" + esc(fmt(next.date) + " " + (slotById(next.slotId) || {}).start + " · " + roomOf(next.roomId).name) + "</b>" : "Aucune réservation à venir")
       : "Choisissez votre nom en haut à droite";
+  }
+
+  /* ---------------- export PDF : une page A4 paysage par semaine ---------------- */
+  function openPrint() {
+    openModal('<h3>Exporter en PDF</h3><p class="muted" style="margin:0">Une page A4 paysage par semaine. Dans la fenêtre d\'impression, choisissez « Enregistrer au format PDF ».</p>' +
+      '<div class="grid2"><label class="field"><span>À partir de la semaine du</span><input type="date" name="from" value="' + iso(weekStart) + '"></label>' +
+      '<label class="field"><span>Nombre de semaines</span><input type="number" name="n" min="1" max="45" value="1"></label></div>' +
+      '<div class="modal-actions"><button value="cancel" formnovalidate>Annuler</button><button class="primary" value="ok">Exporter</button></div>', function (v, form) {
+      var start = form.elements.from.value ? monday(parse(form.elements.from.value)) : weekStart, n = +form.elements.n.value || 1, area = $("#print-area");
+      area.innerHTML = "";
+      for (var i = 0; i < n; i++) {
+        var w = addDays(start, 7 * i);
+        if (i && iso(w) > S.settings.yearEnd) break;
+        var page = document.createElement("div"), grid = document.createElement("div");
+        page.className = "print-page"; grid.className = "week-grid";
+        var g = buildGrid(grid, w, { room: $("#room-filter").value });
+        page.innerHTML = '<div class="print-head"><img src="img/lm6e-logo.png" alt=""><div><b>Répartition des salles de TP</b><br>' + esc(weekTitle(g.days) + " · " + S.settings.schoolName + " · " + S.settings.year) + '</div><img src="img/apee-logo.png" alt=""></div>';
+        page.appendChild(grid); area.appendChild(page);
+      }
+      Promise.all($all("img", area).map(function (im) { return im.decode().catch(function () {}); })).then(function () { window.print(); });
+    });
   }
 
   function onGridClick(e) {
@@ -239,6 +296,7 @@
   /* ---------------- fenêtre modale ---------------- */
   function openModal(html, onSubmit) {
     var dlg = $("#modal"), form = $("#modal-form");
+    form.oninput = null; form._sent = form._file = null;
     form.innerHTML = html;
     form.onsubmit = function (e) {
       var btn = e.submitter;
@@ -250,21 +308,23 @@
   }
 
   function openDetails(list) {
-    var html = "<h3>Réservation" + (list.length > 1 ? "s (chevauchement !)" : "") + "</h3>";
+    var html = "<h3>Réservation" + (list.length > 1 ? "s" + (list[0].roomId !== COURS.id ? " (chevauchement)" : "") : "") + "</h3>";
     list.forEach(function (r) {
-      var act = r.activityId ? byId(S.activities, r.activityId) : null, slot = slotById(r.slotId) || {};
+      var slot = slotById(r.slotId) || {};
       var canEdit = adminUnlocked || r.teacherId === currentTeacher;
       html += '<div class="card"><div><b>' + esc(teacherName(r.teacherId)) + "</b>" + (r.className ? " · " + esc(r.className) : "") + "</div>" +
-        '<div class="muted">' + esc(fmtLong(r.date)) + " · " + esc(slot.start + " – " + slot.end) + " · " + esc(byId(S.rooms, r.roomId).name) + "</div>" +
-        (act ? "<div>🧪 " + esc(act.title) + "</div>" : "") + (r.note ? "<div>📝 " + esc(r.note) + "</div>" : "") +
+        '<div class="muted">' + esc(fmtLong(r.date)) + " · " + esc(slot.start + " – " + slot.end) + " · " + esc(roomOf(r.roomId).name) + "</div>" +
+        "<div>🧪 " + esc(topicOf(r)) + "</div>" + (r.file ? "<div>" + fileLink(r.file) + "</div>" : "") + (r.note ? "<div>📝 " + esc(r.note) + "</div>" : "") +
         (r.seriesId ? '<div class="muted">Réservation hebdomadaire</div>' : "") +
         (canEdit ? '<div class="modal-actions"><button value="edit:' + r.id + '">Modifier</button><button class="danger" value="del:' + r.id + '">Annuler cette séance</button>' +
           (r.seriesId ? '<button class="danger" value="delseries:' + r.seriesId + '">Annuler toute la série</button>' : "") + "</div>"
           : '<div class="muted" style="font-size:12px">Seul l\'enseignant concerné (ou la gestion) peut modifier.</div>') + "</div>";
     });
-    html += '<div class="modal-actions"><button value="cancel">Fermer</button></div>';
+    var at = list[0], open = !holidayOn(at.date) && inYear(at.date);
+    html += '<div class="modal-actions">' + (open ? '<button value="add">+ Ajouter une réservation sur ce créneau</button>' : "") + '<button value="cancel">Fermer</button></div>';
     openModal(html, function (val) {
       var p = val.split(":"), op = p[0], id = p[1];
+      if (op === "add") { setTimeout(function () { openReservationForm({ date: at.date, slotId: at.slotId, roomId: at.roomId }); }, 0); return true; }
       if (op === "edit") { setTimeout(function () { openReservationForm(byId(S.reservations, id)); }, 0); return true; }
       if (op === "del") { if (!confirm("Annuler cette réservation ?")) return false; removeRes([id]); return true; }
       if (op === "delseries") {
@@ -276,10 +336,10 @@
   }
 
   function removeRes(ids) {
+    if (needKey()) return;
     S.reservations = S.reservations.filter(function (r) { return ids.indexOf(r.id) < 0; });
-    ids.forEach(persistDelete);
-    toast(ids.length > 1 ? ids.length + " réservations annulées" : "Réservation annulée");
     render();
+    return saved(Promise.all(ids.map(function (id) { return Store.deleteReservation(S, id); })), ids.length > 1 ? ids.length + " réservations annulées" : "Réservation annulée");
   }
 
   function classesFor(teacherId) {
@@ -290,21 +350,24 @@
 
   function openReservationForm(pre) {
     pre = pre || {};
+    if (needKey(function () { openReservationForm(pre.id ? byId(S.reservations, pre.id) : pre); })) return;
     var editing = !!pre.id;
     var tId = pre.teacherId || currentTeacher;
     var opt = function (list, val, label) {
       return list.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === val ? " selected" : "") + ">" + esc(label(x)) + "</option>"; }).join("");
     };
     var html = "<h3>" + (editing ? "Modifier la réservation" : "Nouvelle réservation") + "</h3>" +
-      '<label class="field"><span>Professeur *</span><select name="teacherId" required' + (AUTH && !adminUnlocked ? " disabled" : "") + '><option value="">— Choisir —</option>' +
+      '<label class="field"><span>Professeur *</span><select name="teacherId" required><option value="">— Choisir —</option>' +
       opt(S.teachers.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }), tId, function (t) { return t.name; }) + "</select></label>" +
-      '<div class="grid2"><label class="field"><span>Classe</span><input name="className" list="class-list" placeholder="ex. 2BAC PC 1" value="' + esc(pre.className || "") + '">' +
-      '<datalist id="class-list"></datalist></label>' +
-      '<label class="field"><span>Salle *</span><select name="roomId" required>' + opt(S.rooms, pre.roomId, function (r) { return r.icon + " " + r.name; }) + "</select></label></div>" +
+      '<div class="grid2"><label class="field"><span>Classe *</span><select name="className" required></select></label>' +
+      '<label class="field"><span>Lieu *</span><select name="roomId" required>' + opt(S.rooms.concat([COURS]), pre.roomId, function (r) { return r.icon + " " + r.name; }) + "</select></label></div>" +
       '<div class="grid2"><label class="field"><span>Date *</span><input type="date" name="date" required value="' + esc(pre.date || todayIso()) + '" min="' + S.settings.yearStart + '" max="' + S.settings.yearEnd + '"></label>' +
       '<label class="field"><span>Créneau *</span><select name="slotId" required>' + opt(S.slots, pre.slotId, function (s) { return s.label + " · " + s.start + " – " + s.end; }) + "</select></label></div>" +
-      '<label class="field"><span>Activité expérimentale</span><select name="activityId"><option value="">— Aucune / autre —</option>' +
-      opt(S.activities, pre.activityId, function (a) { return "[" + a.level + "] " + a.title; }) + "</select></label>" +
+      '<label class="check"><input type="checkbox" name="withoutTp"' + (pre.withoutTp ? " checked" : "") + "> Occupation de la salle sans TP</label>" +
+      '<label class="field"><span>Titre du TP</span><input name="topic" list="topic-list" placeholder="Ex. Étude du mouvement rectiligne" value="' + esc(pre.topic || "") + '"></label><datalist id="topic-list">' +
+      S.fiches.map(function (f) { return '<option value="' + esc(f.title.replace(/^Fiche\s*TP\s*[-_]?\s*/i, "")) + '">'; }).join("") + "</datalist>" +
+      '<label class="field"><span>Fiche de TP (PDF, 20 Mo max., facultatif)</span><input type="file" name="pdf" accept=".pdf,application/pdf"></label>' +
+      (pre.file ? '<label class="check"><input type="checkbox" name="dropFile"> Retirer la fiche jointe : ' + esc(pre.file.name) + "</label>" : "") +
       '<label class="field"><span>Remarque (matériel, groupe…)</span><input name="note" value="' + esc(pre.note || "") + '"></label>' +
       (editing ? "" : '<div class="grid2"><label class="check"><input type="checkbox" name="repeat"> Répéter chaque semaine</label>' +
         '<label class="field"><span>jusqu\'au</span><input type="date" name="until" value="' + S.settings.yearEnd + '"></label></div>') +
@@ -314,69 +377,80 @@
     openModal(html, function (val, form) {
       var f = form.elements;
       var cand = {
-        teacherId: (AUTH && !adminUnlocked) ? (editing ? pre.teacherId : currentTeacher) : f.teacherId.value, className: f.className.value.trim(), roomId: f.roomId.value,
-        date: f.date.value, slotId: f.slotId.value, activityId: f.activityId.value, note: f.note.value.trim()
+        teacherId: f.teacherId.value, className: f.className.value, roomId: f.roomId.value,
+        date: f.date.value, slotId: f.slotId.value, withoutTp: f.withoutTp.checked, topic: f.withoutTp.checked ? "" : f.topic.value.trim(), note: f.note.value.trim()
       };
       var err = validate(cand, pre.id);
-      if (err) { showClash([err], true); return false; }
+      if (err) { check(); return false; }
+      var clash = findClash(cand, pre.id).length > 0, pdf = f.pdf.files[0];
+      if (clash && !confirm("Cette salle est déjà réservée sur ce créneau. Confirmer le chevauchement ?")) return false;
+      if (pdf && (err = pdfError(pdf))) { toast(err, true); return false; }
+      if (pdf && pdf !== form._sent) { // déposer d'abord la fiche, puis enregistrer la réservation
+        var btn = form.querySelector('[value="save"]'); btn.disabled = true; btn.textContent = "Envoi de la fiche…";
+        Store.uploadFile(pdf, "reservations").then(function (file) { form._sent = pdf; form._file = file; btn.disabled = false; form.requestSubmit(btn); })
+          .catch(function (e) { btn.disabled = false; btn.textContent = "Réessayer"; toast("Fiche non envoyée : " + e.message, true); });
+        return false;
+      }
+      if (pdf) cand.file = form._file;
+      else if (pre.file && !(f.dropFile && f.dropFile.checked) && editing) cand.file = pre.file;
       if (editing) {
+        if (!cand.file) delete pre.file;
         Object.assign(pre, cand, { updatedAt: new Date().toISOString() });
-        persistRes(pre); toast("Réservation modifiée");
+        saved(Store.upsertReservation(S, pre, clash), "Réservation modifiée");
       } else {
         var dates = [cand.date], skipped = [];
         if (f.repeat && f.repeat.checked) {
           for (var d = addDays(parse(cand.date), 7); iso(d) <= (f.until.value || S.settings.yearEnd); d = addDays(d, 7)) dates.push(iso(d));
         }
-        var seriesId = dates.length > 1 ? uid("serie") : null, made = 0;
+        var seriesId = dates.length > 1 ? uid("serie") : null, jobs = [];
         dates.forEach(function (d, i) {
           var c = Object.assign({}, cand, { date: d });
-          if (i > 0 && validate(c)) { skipped.push(fmt(d)); return; }
+          if (i > 0 && (validate(c) || findClash(c).length)) { skipped.push(fmt(d)); return; }
           var r = Object.assign(c, { id: uid("r"), status: "confirmée", createdAt: new Date().toISOString(), seriesId: seriesId });
-          S.reservations.push(r); persistRes(r); made++;
+          S.reservations.push(r); jobs.push(Store.upsertReservation(S, r, i === 0 && clash));
         });
         if (cand.teacherId && !currentTeacher) setTeacher(cand.teacherId);
-        toast(made + " réservation" + (made > 1 ? "s" : "") + " enregistrée" + (made > 1 ? "s" : "") + (skipped.length ? " · " + skipped.length + " semaine(s) ignorée(s) (vacances ou déjà pris)" : ""));
+        var made = jobs.length;
+        saved(Promise.all(jobs), made + " réservation" + (made > 1 ? "s" : "") + " enregistrée" + (made > 1 ? "s" : "") + (skipped.length ? " · " + skipped.length + " semaine(s) ignorée(s) (vacances ou déjà pris)" : ""));
       }
       render();
     });
 
     var form = $("#modal-form");
     function refreshClasses() {
-      $("#class-list").innerHTML = classesFor(form.elements.teacherId.value).map(function (c) { return '<option value="' + esc(c) + '">'; }).join("");
+      var t = form.elements.teacherId.value, list = classesFor(t), cur = form.elements.className.value || pre.className || "";
+      if (!list.length) list = classesFor("");
+      if (pre.className && t === pre.teacherId && list.indexOf(pre.className) < 0) list.push(pre.className);
+      form.elements.className.innerHTML = '<option value="">— Choisir —</option>' + list.map(function (c) { return "<option" + (c === cur ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("");
     }
     function check() {
-      var f = form.elements;
-      var cand = { teacherId: f.teacherId.value, className: f.className.value, roomId: f.roomId.value, date: f.date.value, slotId: f.slotId.value };
-      var err = validate(cand, pre.id);
-      if (err) showClash([err], true);
-      else showClash([], false);
+      var f = form.elements, c = { teacherId: f.teacherId.value, className: f.className.value, roomId: f.roomId.value, date: f.date.value, slotId: f.slotId.value };
+      var el = $("#clash"), err = validate(c, pre.id), clash = err ? [] : findClash(c, pre.id), maybe = c.date && holidayOn(c.date, true);
+      f.topic.disabled = f.withoutTp.checked;
+      f.withoutTp.disabled = c.roomId === COURS.id; if (f.withoutTp.disabled) f.withoutTp.checked = false;
+      el.className = "alert " + (err ? "err" : clash.length || maybe ? "warn" : "ok");
+      el.textContent = err || (clash.length ? "⚠ Salle déjà prise : " + clash.map(function (r) { return teacherName(r.teacherId) + " (" + r.className + ")"; }).join(", ") +
+        ". Vous pouvez tout de même confirmer." : (maybe ? maybe.label + " : date à confirmer, réservation possible." : "✓ Créneau disponible"));
+      if (clash.length) {
+        var free = S.rooms.filter(function (r) { return !findClash(Object.assign({}, c, { roomId: r.id }), pre.id).length; }).map(function (r) { return r.name; });
+        el.textContent += " Salles libres : " + (free.join(", ") || "aucune") + ".";
+      }
     }
-    form.addEventListener("input", check);
-    form.elements.teacherId.addEventListener("change", refreshClasses);
-    form.elements.activityId.addEventListener("change", function () {
-      var a = byId(S.activities, this.value);
-      if (a && a.roomId) { form.elements.roomId.value = a.roomId; check(); }
-    });
+    form.oninput = check;
+    form.elements.teacherId.addEventListener("change", function () { refreshClasses(); check(); });
     refreshClasses(); check();
   }
 
   function validate(c, ignoreId) {
-    if (!c.teacherId) return AUTH && !adminUnlocked ? "Votre compte n'est lié à aucun professeur : demandez à l'administrateur." : "Choisissez le professeur.";
+    if (!c.teacherId) return "Choisissez le professeur.";
+    if (!c.className) return "Choisissez la classe.";
     if (!c.date) return "Choisissez une date.";
     if (!inYear(c.date)) return "La date est hors de l'année scolaire " + S.settings.year + ".";
     if (parse(c.date).getDay() === 0) return "Le dimanche est exclu du planning.";
     var h = holidayOn(c.date); if (h) return "Jour non travaillé : " + h.label + ".";
     var slot = slotById(c.slotId); if (slot && slotDisabled(c.date, slot)) return "Le samedi après-midi est fermé.";
-    var clash = findClash(c, ignoreId);
-    if (clash.length) return clash.join(" · ");
     return null;
   }
-  function showClash(msgs, isErr) {
-    var el = $("#clash"); if (!el) return;
-    el.className = "alert " + (isErr ? "err" : "ok");
-    el.textContent = isErr ? msgs.join(" ") : "✓ Créneau disponible";
-  }
-
   function setTeacher(id) {
     currentTeacher = id; localStorage.setItem("salles-tp-teacher", id);
     $("#teacher-select").value = id; render();
@@ -385,16 +459,15 @@
   /* ---------------- CHEVAUCHEMENTS ---------------- */
   function renderConflicts() {
     var list = computeConflicts();
-    var label = { room: "Même salle", teacher: "Même professeur", class: "Même classe" };
-    var html = "<h2>Chevauchements</h2><p class='muted'>Réservations qui se superposent sur un même créneau : même salle, même professeur dans deux salles, ou même classe à deux endroits.</p>";
+    var html = "<h2>Chevauchements</h2><p class='muted'>Plusieurs réservations pour la même salle sur la même demi-journée, sur toute l'année. Vérifiez que les horaires sont compatibles entre collègues.</p>";
     if (!list.length) html += '<div class="card empty">✓ Aucun chevauchement détecté.</div>';
     else {
-      html += '<table class="data"><thead><tr><th>Type</th><th>Date</th><th>Créneau</th><th>Réservations en conflit</th></tr></thead><tbody>';
+      html += '<table class="data"><thead><tr><th>Salle</th><th>Date</th><th>Créneau</th><th>Réservations en conflit</th></tr></thead><tbody>';
       list.forEach(function (c) {
         var s = slotById(c.slotId) || {};
-        html += '<tr><td><span class="pill red">' + label[c.kind] + "</span></td><td>" + esc(fmtLong(c.date)) + "</td><td>" + esc(s.start + "–" + s.end) + "</td><td>" +
+        html += '<tr><td><span class="pill red">' + esc(roomOf(c.items[0].roomId).name) + "</span></td><td>" + esc(fmtLong(c.date)) + "</td><td>" + esc(s.start + "–" + s.end) + "</td><td>" +
           c.items.map(function (r) {
-            return '<div class="row" style="margin:2px 0">' + esc(teacherName(r.teacherId)) + " · " + esc(byId(S.rooms, r.roomId).name) + (r.className ? " · " + esc(r.className) : "") +
+            return '<div class="row" style="margin:2px 0">' + esc(teacherName(r.teacherId)) + (r.className ? " · " + esc(r.className) : "") + " · " + esc(topicOf(r)) +
               ((adminUnlocked || r.teacherId === currentTeacher) ? ' <button class="danger" data-del="' + r.id + '">Supprimer</button>' : "") + "</div>";
           }).join("") + "</td></tr>";
       });
@@ -419,9 +492,7 @@
       if (resFilter.from && r.date < resFilter.from) return false;
       if (resFilter.to && r.date > resFilter.to) return false;
       if (resFilter.q) {
-        var a = r.activityId ? byId(S.activities, r.activityId) : null;
-        var hay = [teacherName(r.teacherId), r.className, r.note, a ? a.title : ""].join(" ").toLowerCase();
-        if (hay.indexOf(resFilter.q.toLowerCase()) < 0) return false;
+        if (hay(r).indexOf(fold(resFilter.q)) < 0) return false;
       }
       return true;
     }).sort(sortRes);
@@ -430,7 +501,7 @@
       '<div class="row"><select id="rf-teacher"><option value="">Tous les professeurs</option>' +
       S.teachers.map(function (t) { return '<option value="' + t.id + '"' + (t.id === resFilter.teacher ? " selected" : "") + ">" + esc(t.name) + "</option>"; }).join("") + "</select>" +
       '<select id="rf-room"><option value="">Toutes les salles</option>' +
-      S.rooms.map(function (r) { return '<option value="' + r.id + '"' + (r.id === resFilter.room ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</select>" +
+      S.rooms.concat([COURS]).map(function (r) { return '<option value="' + r.id + '"' + (r.id === resFilter.room ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</select>" +
       'du <input type="date" id="rf-from" value="' + resFilter.from + '"> au <input type="date" id="rf-to" value="' + resFilter.to + '">' +
       '<input id="rf-q" placeholder="Rechercher (classe, activité…)" value="' + esc(resFilter.q) + '">' +
       '<span class="muted">' + list.length + " résultat(s)</span>" +
@@ -439,11 +510,11 @@
     else {
       html += '<table class="data"><thead><tr><th>Date</th><th>Créneau</th><th>Salle</th><th>Professeur</th><th>Classe</th><th>Activité</th><th>Remarque</th><th></th></tr></thead><tbody>';
       list.forEach(function (r) {
-        var s = slotById(r.slotId) || {}, a = r.activityId ? byId(S.activities, r.activityId) : null, room = byId(S.rooms, r.roomId) || {};
+        var s = slotById(r.slotId) || {}, room = roomOf(r.roomId);
         var can = adminUnlocked || r.teacherId === currentTeacher;
         html += "<tr><td>" + esc(fmtLong(r.date)) + (conf[r.id] ? ' <span class="pill red">conflit</span>' : "") + "</td><td>" + esc(s.start + "–" + s.end) + "</td><td>" +
           esc(room.icon + " " + room.name) + "</td><td>" + esc(teacherName(r.teacherId)) + "</td><td>" + esc(r.className || "") + "</td><td>" +
-          esc(a ? a.title : "") + "</td><td>" + esc(r.note || "") + '</td><td class="narrow">' +
+          esc(topicOf(r)) + " " + fileLink(r.file, "Fiche") + "</td><td>" + esc(r.note || "") + '</td><td class="narrow">' +
           (can ? '<button data-edit="' + r.id + '">Modifier</button> <button class="danger" data-del="' + r.id + '">Annuler</button>' : "") + "</td></tr>";
       });
       html += "</tbody></table>";
@@ -461,10 +532,10 @@
   function exportCsv(list) {
     var rows = [["Date", "Début", "Fin", "Salle", "Professeur", "Classe", "Activité", "Remarque"]];
     list.forEach(function (r) {
-      var s = slotById(r.slotId) || {}, a = r.activityId ? byId(S.activities, r.activityId) : null;
-      rows.push([r.date, s.start, s.end, (byId(S.rooms, r.roomId) || {}).name, teacherName(r.teacherId), r.className || "", a ? a.title : "", r.note || ""]);
+      var s = slotById(r.slotId) || {};
+      rows.push([r.date, s.start, s.end, roomOf(r.roomId).name, teacherName(r.teacherId), r.className || "", topicOf(r), r.note || ""]);
     });
-    var csv = "﻿" + rows.map(function (row) { return row.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(";"); }).join("\r\n");
+    var csv = "﻿" + rows.map(function (row) { return row.map(function (c) { return '"' + String(c == null ? "" : c).replace(/^([=+@-])/, "'$1").replace(/"/g, '""') + '"'; }).join(";"); }).join("\r\n");
     download("reservations-salles-tp.csv", csv, "text/csv");
   }
   function download(name, content, type) {
@@ -486,15 +557,14 @@
         if (holidayOn(d)) continue;
         S.slots.forEach(function (s) { if (!slotDisabled(d, s)) capacity++; });
       }
-      var rate = capacity ? Math.round(100 * weekRes.length / capacity) : 0;
+      var busy = {}; weekRes.forEach(function (r) { busy[r.date + r.slotId] = true; });
+      var usedN = Object.keys(busy).length, rate = capacity ? Math.min(100, Math.round(100 * usedN / capacity)) : 0;
       var next = activeRes().filter(function (r) { return r.roomId === room.id && r.date >= tIso; }).sort(sortRes)[0];
-      var acts = S.activities.filter(function (a) { return a.roomId === room.id; });
       html += '<div class="card room-card" style="border-top: 4px solid ' + esc(room.color) + '"><h4><span style="color:' + esc(room.color) + '">' + esc(room.icon) + "</span>" + esc(room.name) + "</h4>" +
         '<div class="muted" style="font-size:13px">Capacité : ' + esc(room.capacity || "—") + " élèves</div>" +
         '<p style="font-size:13px">' + esc(room.equipment || "") + "</p>" +
-        '<div style="font-size:13px">Occupation cette semaine : <b>' + rate + "%</b> (" + weekRes.length + "/" + capacity + ')</div><div class="bar"><i style="width:' + rate + "%;background:" + esc(room.color) + '"></i></div>' +
+        '<div style="font-size:13px">Occupation cette semaine : <b>' + rate + "%</b> (" + usedN + "/" + capacity + ')</div><div class="bar"><i style="width:' + rate + "%;background:" + esc(room.color) + '"></i></div>' +
         '<p style="font-size:13px">Prochaine séance : ' + (next ? "<b>" + esc(fmtLong(next.date) + " " + (slotById(next.slotId) || {}).start) + "</b> · " + esc(teacherName(next.teacherId)) : "aucune") + "</p>" +
-        (acts.length ? '<div style="font-size:12px" class="muted">' + acts.length + " activité(s) expérimentale(s) associée(s)</div>" : "") +
         '<div class="row" style="margin-top:8px"><button data-plan="' + room.id + '">Voir le planning</button><button class="primary" data-book="' + room.id + '">Réserver</button></div></div>';
     });
     html += "</div>";
@@ -503,34 +573,59 @@
     $all("[data-book]", v).forEach(function (b) { b.onclick = function () { openReservationForm({ roomId: b.dataset.book }); }; });
   }
 
-  /* ---------------- ACTIVITÉS EXPÉRIMENTALES ---------------- */
-  var actFilter = { level: "", q: "" };
+  /* ---------------- ACTIVITÉS EXPÉRIMENTALES : fiches PDF par filière et par semaine ---------------- */
+  var actFilter = { level: "", week: "", q: "" };
+  function ficheWeeks(f) { return Array.from({ length: f.weekCount || 1 }, function (_, i) { return iso(addDays(monday(parse(f.weekStart)), 7 * i)); }); }
   function renderActivities() {
-    var levels = {}; S.activities.forEach(function (a) { levels[a.level] = true; });
-    var list = S.activities.filter(function (a) {
-      return (!actFilter.level || a.level === actFilter.level) &&
-        (!actFilter.q || (a.title + " " + a.subject + " " + a.materials).toLowerCase().indexOf(actFilter.q.toLowerCase()) >= 0);
-    });
-    var html = "<h2>Activités expérimentales</h2>" +
-      '<div class="row"><select id="af-level"><option value="">Tous les niveaux</option>' +
-      Object.keys(levels).sort().map(function (l) { return '<option' + (l === actFilter.level ? " selected" : "") + ">" + esc(l) + "</option>"; }).join("") + "</select>" +
-      '<input id="af-q" placeholder="Rechercher…" value="' + esc(actFilter.q) + '"><span class="muted">' + list.length + " activité(s)</span>" +
-      (adminUnlocked ? '<span class="muted" style="margin-left:auto">Modifiables dans Gestion</span>' : "") + "</div><div class='cards'>";
-    list.forEach(function (a) {
-      var room = byId(S.rooms, a.roomId);
-      var count = activeRes().filter(function (r) { return r.activityId === a.id; }).length;
-      html += '<div class="card"><div class="row" style="margin:0 0 6px"><span class="pill">' + esc(a.level) + '</span><span class="pill">' + esc(a.subject) + "</span>" +
-        (count ? '<span class="pill green">' + count + " séance(s)</span>" : "") + "</div><b>" + esc(a.title) + "</b>" +
-        '<div class="muted" style="font-size:13px;margin-top:4px">Salle conseillée : ' + esc(room ? room.icon + " " + room.name : "—") + " · " + esc(a.duration || 2) + " h</div>" +
-        '<div style="font-size:13px;margin-top:4px">Matériel : ' + esc(a.materials || "—") + "</div>" +
-        '<div class="row" style="margin-top:8px"><button class="primary" data-book="' + a.id + '">Réserver pour cette activité</button></div></div>';
-    });
-    html += "</div>";
+    var wk = actFilter.week ? iso(monday(parse(actFilter.week))) : "";
+    var list = S.fiches.filter(function (f) {
+      return (!actFilter.level || f.levels.indexOf(actFilter.level) >= 0) && (!wk || ficheWeeks(f).indexOf(wk) >= 0) && (!actFilter.q || fold(f.title).indexOf(fold(actFilter.q)) >= 0);
+    }).sort(function (a, b) { return a.weekStart < b.weekStart ? 1 : a.weekStart > b.weekStart ? -1 : a.title.localeCompare(b.title); });
+    var html = "<h2>Activités expérimentales</h2><div class='row'><button data-lv=''" + (actFilter.level ? "" : ' class="primary"') + ">Toutes les filières (" + S.fiches.length + ")</button>" +
+      LEVELS.map(function (l) {
+        var n = S.fiches.filter(function (f) { return f.levels.indexOf(l[0]) >= 0; }).length;
+        return '<button data-lv="' + l[0] + '"' + (actFilter.level === l[0] ? ' class="primary"' : "") + ">" + l[1] + " (" + n + ")</button>";
+      }).join("") + '</div><div class="row">Semaine du <input type="date" id="af-week" value="' + esc(actFilter.week) + '"><input id="af-q" placeholder="Rechercher…" value="' + esc(actFilter.q) + '"><span class="muted">' + list.length + ' fiche(s)</span>' +
+      '<button class="primary" id="af-add" style="margin-left:auto">+ Déposer une fiche PDF</button></div>';
+    html += list.length ? '<div class="cards">' + list.map(function (f) {
+      return '<div class="card"><div class="row" style="margin:0 0 6px">' + f.levels.map(function (l) { return '<span class="pill">' + esc(levelName(l)) + "</span>"; }).join("") + "</div><b>" + esc(f.title) + "</b>" +
+        '<div class="muted" style="font-size:13px;margin:4px 0 8px">' + (f.weekCount > 1 ? f.weekCount + " semaines à partir du " : "Semaine du ") + esc(fmtLong(f.weekStart)) + " · " + fileSize(f.file.size || 0) + "</div>" +
+        '<div class="row" style="margin:0">' + fileLink(f.file, "Télécharger le PDF") + '<button data-book="' + esc(f.id) + '">Réserver pour ce TP</button>' +
+        (adminUnlocked ? '<button class="danger" data-fd="' + esc(f.id) + '">Supprimer</button>' : "") + "</div></div>";
+    }).join("") + "</div>" : '<div class="card empty">Aucune fiche pour ces critères.</div>';
     var v = $("#view-activities"); v.innerHTML = html;
-    $("#af-level").onchange = function () { actFilter.level = this.value; renderActivities(); };
+    $all("[data-lv]", v).forEach(function (b) { b.onclick = function () { actFilter.level = b.dataset.lv; renderActivities(); }; });
+    $("#af-week").onchange = function () { actFilter.week = this.value; renderActivities(); };
     $("#af-q").onchange = function () { actFilter.q = this.value; renderActivities(); };
-    $all("[data-book]", v).forEach(function (b) {
-      b.onclick = function () { var a = byId(S.activities, b.dataset.book); openReservationForm({ activityId: a.id, roomId: a.roomId }); };
+    $("#af-add").onclick = openFicheForm;
+    $all("[data-book]", v).forEach(function (b) { b.onclick = function () { openReservationForm({ topic: byId(S.fiches, b.dataset.book).title }); }; });
+    $all("[data-fd]", v).forEach(function (b) {
+      b.onclick = function () {
+        if (!confirm("Retirer cette fiche de la liste ?")) return;
+        S.fiches = S.fiches.filter(function (f) { return f.id !== b.dataset.fd; });
+        saved(persistConfig(), "Fiche retirée"); renderActivities();
+      };
+    });
+  }
+  function openFicheForm() {
+    if (needKey(openFicheForm)) return;
+    openModal('<h3>Déposer une fiche de TP</h3><label class="field"><span>Fichier PDF * (20 Mo max.)</span><input type="file" name="pdf" accept=".pdf,application/pdf" required></label>' +
+      '<label class="field"><span>Titre (nom du fichier si vide)</span><input name="title"></label>' +
+      '<div class="field"><span>Filières concernées *</span><div class="row" style="margin:0">' + LEVELS.map(function (l) { return '<label class="check"><input type="checkbox" name="lv" value="' + l[0] + '"> ' + l[1] + "</label>"; }).join("") + "</div></div>" +
+      '<div class="grid2"><label class="field"><span>Semaine du *</span><input type="date" name="week" required value="' + iso(weekStart) + '"></label>' +
+      '<label class="field"><span>Durée</span><select name="n"><option value="1">1 semaine</option><option value="2" selected>2 semaines</option></select></label></div>' +
+      '<div class="modal-actions"><button value="cancel" formnovalidate>Annuler</button><button class="primary" value="ok">Déposer</button></div>', function (val, form) {
+      var f = form.elements, pdf = f.pdf.files[0], btn = form.querySelector('[value="ok"]');
+      var levels = $all('[name="lv"]:checked', form).map(function (x) { return x.value; });
+      var err = !levels.length ? "Choisissez au moins une filière." : pdfError(pdf);
+      if (err) { toast(err, true); return false; }
+      var fiche = { id: uid("f"), title: f.title.value.trim() || pdf.name.replace(/\.pdf$/i, ""), levels: levels, weekStart: iso(monday(parse(f.week.value))), weekCount: +f.n.value };
+      btn.disabled = true; btn.textContent = "Envoi…";
+      Store.uploadFile(pdf, "fiches").then(function (file) {
+        fiche.file = file; S.fiches.push(fiche); $("#modal").close(); render();
+        return saved(persistConfig(), "Fiche publiée");
+      }).catch(function (e) { btn.disabled = false; btn.textContent = "Réessayer"; toast("Fiche non envoyée : " + e.message, true); });
+      return false;
     });
   }
 
@@ -559,51 +654,15 @@
     attributions: { title: "Attributions (professeur → classe)", cols: [{ f: "teacherId", l: "Professeur", t: "teacher" }, { f: "className", l: "Classe" }, { f: "subject", l: "Matière" }], blank: function () { return { id: uid("at"), teacherId: (S.teachers[0] || {}).id, className: "", subject: "" }; } },
     rooms: { title: "Salles", cols: [{ f: "icon", l: "Icône", w: 60 }, { f: "name", l: "Nom" }, { f: "color", l: "Couleur", t: "color", w: 70 }, { f: "capacity", l: "Capacité", t: "number", w: 90 }, { f: "equipment", l: "Équipement" }], blank: function () { return { id: uid("room"), icon: "▣", name: "Nouvelle salle", color: "#64748b", capacity: 24, equipment: "" }; } },
     slots: { title: "Créneaux horaires", cols: [{ f: "label", l: "Libellé", w: 90 }, { f: "start", l: "Début", t: "time" }, { f: "end", l: "Fin", t: "time" }], blank: function () { return { id: uid("s"), label: "Nouveau", start: "12:30", end: "13:30" }; } },
-    holidays: { title: "Vacances et jours fériés", cols: [{ f: "label", l: "Libellé" }, { f: "start", l: "Du", t: "date" }, { f: "end", l: "Au", t: "date" }], blank: function () { return { id: uid("h"), label: "Nouveau congé", start: todayIso(), end: todayIso() }; } },
-    activities: { title: "Activités expérimentales", cols: [{ f: "title", l: "Titre" }, { f: "level", l: "Niveau", w: 80 }, { f: "subject", l: "Matière", w: 110 }, { f: "roomId", l: "Salle", t: "room" }, { f: "duration", l: "Durée (h)", t: "number", w: 80 }, { f: "materials", l: "Matériel" }], blank: function () { return { id: uid("a"), title: "Nouvelle activité", level: "TC", subject: "Physique", roomId: (S.rooms[0] || {}).id, duration: 2, materials: "" }; } }
+    holidays: { title: "Vacances et jours fériés", cols: [{ f: "label", l: "Libellé" }, { f: "start", l: "Du", t: "date" }, { f: "end", l: "Au", t: "date" }, { f: "tentative", l: "À confirmer (reste ouvert)", t: "bool", w: 120 }], blank: function () { return { id: uid("h"), label: "Nouveau congé", start: todayIso(), end: todayIso() }; } },
   };
-  var adminTab = AUTH ? "members" : "teachers";
-
-  /* Membres autorisés (mode connecté) */
-  function renderMembers() {
-    var box = $("#members-box");
-    Store.listMembers().then(function (list) {
-      var tOpts = function (val) {
-        return '<option value="">— aucun —</option>' + S.teachers.slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
-          .map(function (t) { return '<option value="' + t.id + '"' + (t.id === val ? " selected" : "") + ">" + esc(t.name) + "</option>"; }).join("");
-      };
-      var html = '<div class="alert info" style="margin-bottom:10px">Seules les adresses de cette liste peuvent se connecter et voir la plateforme. ' +
-        "Ajoutez l'email d'un collègue, liez-le à son nom, puis envoyez-lui l'adresse du site : il crée son mot de passe avec « Créer mon compte ».</div>" +
-        '<div class="row"><input id="mb-email" type="email" placeholder="email@exemple.com" style="min-width:240px"><select id="mb-teacher">' + tOpts("") + "</select>" +
-        '<label class="check"><input type="checkbox" id="mb-admin"> Administrateur</label><button class="primary" id="mb-add">+ Autoriser</button></div>' +
-        '<table class="data"><thead><tr><th>Email</th><th>Professeur lié</th><th>Admin</th><th></th></tr></thead><tbody>' +
-        list.map(function (m, i) {
-          return "<tr><td>" + esc(m.email) + (m.email === Auth.email().toLowerCase() ? ' <span class="pill green">vous</span>' : "") + '</td><td><select data-mt="' + i + '">' + tOpts(m.teacher_id) + "</select></td>" +
-            '<td class="narrow"><input type="checkbox" data-ma="' + i + '"' + (m.is_admin ? " checked" : "") + '></td><td class="narrow"><button class="danger" data-md="' + i + '">Retirer</button></td></tr>';
-        }).join("") + "</tbody></table>";
-      box.className = ""; box.innerHTML = html;
-      var save = function (m, msg) { return Store.upsertMember(m).then(function () { toast(msg || "Enregistré"); renderMembers(); }).catch(onErr); };
-      $("#mb-add").onclick = function () {
-        var email = $("#mb-email").value.trim().toLowerCase();
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast("Email invalide");
-        save({ email: email, teacher_id: $("#mb-teacher").value, is_admin: $("#mb-admin").checked }, email + " autorisé");
-      };
-      $all("[data-mt]", box).forEach(function (el) { el.onchange = function () { var m = list[+el.dataset.mt]; m.teacher_id = el.value; save(m); }; });
-      $all("[data-ma]", box).forEach(function (el) { el.onchange = function () { var m = list[+el.dataset.ma]; m.is_admin = el.checked; save(m); }; });
-      $all("[data-md]", box).forEach(function (el) {
-        el.onclick = function () {
-          var m = list[+el.dataset.md];
-          if (m.email === Auth.email().toLowerCase()) return toast("Vous ne pouvez pas retirer votre propre accès.");
-          if (confirm("Retirer l'accès de " + m.email + " ?")) Store.deleteMember(m.email).then(function () { toast("Accès retiré"); renderMembers(); }).catch(onErr);
-        };
-      });
-    }).catch(function (e) { box.textContent = "Impossible de charger les membres : " + e.message; });
-  }
+  var adminTab = "teachers";
 
   function renderAdmin() {
     var v = $("#view-admin");
-    if (AUTH && !adminUnlocked) {
-      v.innerHTML = '<h2>Gestion</h2><div class="card" style="max-width:480px">Espace réservé aux administrateurs de la plateforme.</div>';
+    if (!Store.canWrite()) {
+      v.innerHTML = '<h2>Gestion</h2><div class="card" style="max-width:480px"><p>La gestion nécessite la clé d\'accès enseignant.</p><button class="primary" id="ad-key">🔑 Saisir la clé</button></div>';
+      $("#ad-key").onclick = function () { openKeyForm(renderAdmin); };
       return;
     }
     if (!adminUnlocked) {
@@ -617,22 +676,37 @@
       $("#unlock").onclick = go; $("#pin").onkeydown = function (e) { if (e.key === "Enter") go(); };
       return;
     }
-    var tabs = (AUTH ? ["members"] : []).concat(Object.keys(EDITORS), ["settings", "data"]);
-    if (!AUTH && adminTab === "members") adminTab = "teachers";
-    var names = { settings: "Paramètres", data: "Données", members: "Membres (accès)" };
-    var html = '<h2>Gestion' + (AUTH ? "" : ' <button id="lock" style="font-size:13px;margin-left:8px">Verrouiller</button>') + '</h2><div class="row">' +
+    var tabs = Object.keys(EDITORS).concat(SHARED ? ["access"] : [], ["settings", "data"]);
+    var names = { settings: "Paramètres", data: "Données", access: "Accès et partage" };
+    var html = '<h2>Gestion' +  ' <button id="lock" style="font-size:13px;margin-left:8px">Verrouiller</button>'  + '</h2><div class="row">' +
       tabs.map(function (k) { return '<button data-at="' + k + '"' + (k === adminTab ? ' class="primary"' : "") + ">" + esc(names[k] || EDITORS[k].title) + "</button>"; }).join("") + "</div>";
-    if (adminTab === "members") html += '<div id="members-box" class="muted">Chargement des membres…</div>';
+    if (adminTab === "access") html += accessHtml();
     else if (EDITORS[adminTab]) html += editorHtml(adminTab);
     else if (adminTab === "settings") html += settingsHtml();
     else html += dataHtml();
     v.innerHTML = html;
-    if ($("#lock")) $("#lock").onclick = function () { adminUnlocked = false; sessionStorage.removeItem("salles-tp-admin"); renderAdmin(); };
+    $("#lock").onclick = function () { adminUnlocked = false; sessionStorage.removeItem("salles-tp-admin"); renderAdmin(); };
     $all("[data-at]", v).forEach(function (b) { b.onclick = function () { adminTab = b.dataset.at; renderAdmin(); }; });
-    if (adminTab === "members") renderMembers();
+    if (adminTab === "access") bindAccess();
     else if (EDITORS[adminTab]) bindEditor(adminTab);
     else if (adminTab === "settings") bindSettings();
     else bindData();
+  }
+
+  function siteUrl() { return location.origin + location.pathname; }
+  function accessHtml() {
+    return '<div class="card" style="max-width:640px"><h3 style="margin-top:0">Lien public (consultation)</h3>' +
+      '<p class="muted">Tout le monde peut voir le planning, sans compte.</p><div class="row"><code>' + esc(siteUrl()) + '</code><button id="ac-pub">Copier</button></div>' +
+      '<h3>Lien enseignant (réservation)</h3><p class="muted">Ce lien contient la clé : le collègue l\'ouvre une fois et peut réserver. ' +
+      "À envoyer en privé seulement. Toute personne qui le possède peut modifier le planning.</p>" +
+      '<div class="row"><button class="primary" id="ac-key">Copier le lien enseignant</button></div>' +
+      '<h3>Clé divulguée ?</h3><p class="muted">Supprimez-la dans GitHub (Settings → Developer settings → Fine-grained tokens), créez-en une autre, puis renvoyez le lien. ' +
+      "Chaque modification reste dans l'historique de la branche de données : on peut revenir en arrière.</p></div>";
+  }
+  function bindAccess() {
+    var copy = function (txt) { navigator.clipboard.writeText(txt).then(function () { toast("Lien copié"); }, function () { prompt("Copiez ce lien :", txt); }); };
+    $("#ac-pub").onclick = function () { copy(siteUrl()); };
+    $("#ac-key").onclick = function () { copy(siteUrl() + "#cle=" + encodeURIComponent(Store.key())); };
   }
 
   function editorHtml(key) {
@@ -640,13 +714,14 @@
     var html = '<div class="row"><b>' + esc(ed.title) + "</b><span class='muted'>" + list.length + " élément(s) · les modifications sont enregistrées automatiquement</span>" +
       '<button class="primary" id="ed-add" style="margin-left:auto">+ Ajouter</button></div>';
     if (key === "attributions") html += '<div class="row"><span class="muted">Import rapide : une ligne par attribution « Nom du professeur ; Classe ; Matière »</span></div>' +
-      '<div class="row"><textarea id="bulk" rows="3" style="flex:1" placeholder="KARAMI Mohamed ; 2BAC PC 1 ; Physique-Chimie"></textarea><button id="bulk-go">Importer</button></div>';
+      '<div class="row"><textarea id="bulk" rows="3" style="flex:1" placeholder="KARAMI Mohamed ; TCS1 ; Physique-Chimie"></textarea><button id="bulk-go">Importer</button></div>';
     html += '<table class="data"><thead><tr>' + ed.cols.map(function (c) { return "<th" + (c.w ? ' style="width:' + c.w + 'px"' : "") + ">" + esc(c.l) + "</th>"; }).join("") + "<th></th></tr></thead><tbody>";
     list.forEach(function (item, i) {
       html += "<tr>" + ed.cols.map(function (c) {
         var val = item[c.f] == null ? "" : item[c.f], inp;
         if (c.t === "teacher") inp = '<select data-i="' + i + '" data-f="' + c.f + '">' + S.teachers.map(function (t) { return '<option value="' + t.id + '"' + (t.id === val ? " selected" : "") + ">" + esc(t.name) + "</option>"; }).join("") + "</select>";
         else if (c.t === "room") inp = '<select data-i="' + i + '" data-f="' + c.f + '"><option value="">—</option>' + S.rooms.map(function (r) { return '<option value="' + r.id + '"' + (r.id === val ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</select>";
+        else if (c.t === "bool") inp = '<input type="checkbox" data-i="' + i + '" data-f="' + c.f + '"' + (val ? " checked" : "") + ">";
         else inp = '<input type="' + (c.t || "text") + '" data-i="' + i + '" data-f="' + c.f + '" value="' + esc(val) + '">';
         return "<td>" + inp + "</td>";
       }).join("") + '<td class="narrow"><button class="danger" data-rm="' + i + '">Supprimer</button></td></tr>';
@@ -658,8 +733,8 @@
     $all("[data-f]", v).forEach(function (inp) {
       inp.onchange = function () {
         var item = S[key][+inp.dataset.i], col = ed.cols.filter(function (c) { return c.f === inp.dataset.f; })[0];
-        item[inp.dataset.f] = col.t === "number" ? Number(inp.value) : inp.value;
-        persistConfig(); afterConfigChange(); toast("Enregistré");
+        item[inp.dataset.f] = col.t === "bool" ? inp.checked : col.t === "number" ? Number(inp.value) : inp.value;
+        saved(persistConfig(), "Enregistré"); afterConfigChange();
       };
     });
     $all("[data-rm]", v).forEach(function (b) {
@@ -670,10 +745,10 @@
           (key === "slots" && S.reservations.some(function (r) { return r.slotId === item.id; }));
         if (used) return toast("Impossible : des réservations utilisent cet élément.");
         if (!confirm("Supprimer cet élément ?")) return;
-        S[key].splice(+b.dataset.rm, 1); persistConfig(); afterConfigChange(); renderAdmin();
+        S[key].splice(+b.dataset.rm, 1); saved(persistConfig()); afterConfigChange(); renderAdmin();
       };
     });
-    $("#ed-add").onclick = function () { S[key].push(ed.blank()); persistConfig(); afterConfigChange(); renderAdmin(); };
+    $("#ed-add").onclick = function () { S[key].push(ed.blank()); saved(persistConfig()); afterConfigChange(); renderAdmin(); };
     var bulk = $("#bulk-go");
     if (bulk) bulk.onclick = function () {
       var added = 0, unknown = [];
@@ -684,8 +759,8 @@
         if (!t) { unknown.push(p[0]); return; }
         S.attributions.push({ id: uid("at"), teacherId: t.id, className: p[1], subject: p[2] || "" }); added++;
       });
-      persistConfig(); afterConfigChange(); renderAdmin();
-      toast(added + " attribution(s) importée(s)" + (unknown.length ? " · inconnus : " + unknown.join(", ") : ""));
+      afterConfigChange(); renderAdmin();
+      saved(persistConfig(), added + " attribution(s) importée(s)" + (unknown.length ? " · inconnus : " + unknown.join(", ") : ""));
     };
   }
 
@@ -694,20 +769,20 @@
     return '<div class="card" style="max-width:560px">' +
       '<label class="field"><span>Établissement</span><input id="st-school" value="' + esc(s.schoolName) + '"></label>' +
       '<div class="grid2"><label class="field"><span>Année scolaire</span><input id="st-year" value="' + esc(s.year) + '"></label>' +
-      (AUTH ? '<span></span>' : '<label class="field"><span>Code de gestion</span><input id="st-pin" value="' + esc(s.adminPin) + '"></label>') + '</div>' +
+       '<label class="field"><span>Code de gestion (évite les erreurs, n\'est pas secret)</span><input id="st-pin" value="' + esc(s.adminPin) + '"></label>'  + '</div>' +
       '<div class="grid2"><label class="field"><span>Début de l\'année</span><input type="date" id="st-start" value="' + s.yearStart + '"></label>' +
       '<label class="field"><span>Fin de l\'année</span><input type="date" id="st-end" value="' + s.yearEnd + '"></label></div>' +
       '<label class="check" style="margin:8px 0"><input type="checkbox" id="st-sat"' + (s.saturdayAfternoon ? " checked" : "") + "> Ouvrir le samedi après-midi</label>" +
       '<div class="modal-actions"><button class="primary" id="st-save">Enregistrer</button></div></div>' +
-      '<p class="muted">Mode de stockage : <b>' + (Store.mode === "supabase" ? "partagé (Supabase), accès par connexion email" : "local (ce navigateur uniquement)") + "</b></p>";
+      '<p class="muted">Mode de stockage : <b>' + (SHARED ? "partagé (GitHub)" : "local (ce navigateur uniquement)") + "</b></p>";
   }
   function bindSettings() {
     $("#st-save").onclick = function () {
       Object.assign(S.settings, {
-        schoolName: $("#st-school").value, year: $("#st-year").value, adminPin: ($("#st-pin") && $("#st-pin").value) || S.settings.adminPin,
+        schoolName: $("#st-school").value, year: $("#st-year").value, adminPin: $("#st-pin").value || S.settings.adminPin,
         yearStart: $("#st-start").value, yearEnd: $("#st-end").value, saturdayAfternoon: $("#st-sat").checked
       });
-      persistConfig(); afterConfigChange(); toast("Paramètres enregistrés");
+      saved(persistConfig(), "Paramètres enregistrés"); afterConfigChange();
     };
   }
 
@@ -739,7 +814,7 @@
     $("#dt-reset").onclick = function () {
       if (!confirm("Tout effacer et revenir aux données initiales ? Cette action est définitive.")) return;
       S = JSON.parse(JSON.stringify(window.SEED));
-      Store.saveAll(S).then(function () { afterConfigChange(); toast("Plateforme réinitialisée"); });
+      afterConfigChange(); saved(Store.saveAll(S), "Plateforme réinitialisée");
     };
   }
 
@@ -768,9 +843,11 @@
     $("#goto-date").onchange = function () { if (this.value) goWeek(parse(this.value)); };
     $("#room-filter").onchange = renderPlanning;
     $("#mine-only").onchange = renderPlanning;
+    $("#search").oninput = renderPlanning;
     $("#holiday-jump").onchange = function () { if (this.value) goWeek(parse(this.value)); this.value = ""; };
     $("#new-res").onclick = function () { openReservationForm({ date: iso(weekStart) < todayIso() && todayIso() <= iso(addDays(weekStart, 5)) ? todayIso() : iso(weekStart) }); };
-    $("#print-week").onclick = function () { window.print(); };
+    $("#access").onclick = function () { openKeyForm(); };
+    $("#print-week").onclick = function () { openPrint(); };
     $("#week-grid").addEventListener("click", onGridClick);
     document.addEventListener("keydown", function (e) {
       if ($("#modal").open || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
@@ -780,88 +857,45 @@
     });
   }
 
-  function refreshFromStore() {
-    if ($("#modal").open) return;
-    Store.load().then(function (data) { S = data; afterConfigChange(); }).catch(function () {});
+  /* force : après une écriture refusée ou l'activation de la clé. */
+  function refreshFromStore(force) {
+    var busy = function () { return $("#modal").open || ($("main").contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)); };
+    if (!force && (document.hidden || busy())) return Promise.resolve();
+    var w = Store.writes;
+    return Store.load().then(function (data) {
+      if (!force && (w !== Store.writes || busy())) return; // lecture périmée ou saisie en cours
+      if (JSON.stringify(data) === JSON.stringify(S)) return;
+      S = data; afterConfigChange();
+    }).catch(function (e) { if (e.code === 401) { Store.setKey(""); renderAccess(); toast(e.message, true); } });
   }
 
   function start() {
-    return Store.load().then(function (data) {
-      S = data;
-      if (!start.bound) { bind(); start.bound = true; }
+    return Store.load().catch(function (e) {
+      if (e.code !== 401) throw e;
+      Store.setKey(""); setTimeout(function () { toast(e.message, true); }, 0); // clé expirée : la consultation reste possible
+      return Store.load();
+    }).then(function (data) {
+      S = data; S.fiches = S.fiches || [];
+      bind(); renderAccess();
       fillTeacherSelect(); fillFilters();
       weekStart = monday(initialWeek());
       var h = location.hash.replace("#", "");
       showView(EDITORS[h] || !h || !$("#view-" + h) ? "planning" : h);
-      if (Store.mode === "supabase") setInterval(refreshFromStore, 30000);
-      else window.addEventListener("storage", refreshFromStore);
-      if (!currentTeacher) toast(AUTH ? "Votre compte n'est lié à aucun professeur : demandez à l'administrateur" : "Choisissez votre nom en haut à droite pour réserver plus vite");
+      if (SHARED) {
+        setInterval(function () { refreshFromStore(); }, 30000);
+        document.addEventListener("visibilitychange", function () { refreshFromStore(); });
+        window.addEventListener("beforeunload", function (e) { if (Store.pending()) e.preventDefault(); });
+      } else window.addEventListener("storage", function () { refreshFromStore(); });
+      if (!currentTeacher && Store.canWrite()) toast("Choisissez votre nom en haut à droite pour réserver plus vite");
     }).catch(function (e) {
       document.body.innerHTML = '<div class="card" style="margin:40px auto;max-width:520px"><h3>Impossible de charger les données</h3><p>' + esc(e.message) + "</p></div>";
     });
   }
 
-  /* ---------------- connexion par email ---------------- */
-  function authScreen(mode, msg, isErr) {
-    var el = $("#auth");
-    var titles = { login: "Connexion", signup: "Créer mon compte", forgot: "Mot de passe oublié", reset: "Nouveau mot de passe", denied: "Accès non autorisé" };
-    var html = '<div class="auth-card"><div class="auth-logo">🧪</div><h2>Salles de TP</h2><p class="muted">Plateforme réservée aux enseignants autorisés</p><h3>' + titles[mode] + "</h3>";
-    if (msg) html += '<div class="alert ' + (isErr ? "err" : "ok") + '">' + esc(msg) + "</div>";
-    if (mode === "denied") {
-      html += "<p>Le compte <b>" + esc(Auth.email()) + "</b> n'est pas (encore) dans la liste des membres. Demandez à l'administrateur d'ajouter votre email dans Gestion → Membres, puis reconnectez-vous.</p>" +
-        '<div class="modal-actions"><button id="au-retry" class="primary">Réessayer</button><button id="au-out">Se déconnecter</button></div>';
-    } else {
-      html += '<form id="au-form">' +
-        (mode !== "reset" ? '<label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>' : "") +
-        (mode !== "forgot" ? '<label class="field"><span>' + (mode === "login" ? "Mot de passe" : "Choisissez un mot de passe (6 caractères min.)") + '</span><input type="password" name="password" required minlength="6" autocomplete="' + (mode === "login" ? "current-password" : "new-password") + '"></label>' : "") +
-        '<button class="primary" style="width:100%;margin-top:6px">' + { login: "Se connecter", signup: "Créer mon compte", forgot: "Recevoir un lien par email", reset: "Enregistrer" }[mode] + "</button></form>" +
-        '<div class="auth-links">' +
-        (mode === "login" ? '<a href="#" data-m="signup">Première visite ? Créer mon compte</a><a href="#" data-m="forgot">Mot de passe oublié</a>' : "") +
-        (mode === "signup" || mode === "forgot" ? '<a href="#" data-m="login">J\'ai déjà un compte</a>' : "") + "</div>";
-    }
-    el.innerHTML = html + "</div>"; el.hidden = false;
-    $all("[data-m]", el).forEach(function (a) { a.onclick = function (e) { e.preventDefault(); authScreen(a.dataset.m); }; });
-    if (mode === "denied") {
-      $("#au-retry").onclick = afterLogin;
-      $("#au-out").onclick = function () { Auth.signOut(); authScreen("login"); };
-      return;
-    }
-    var f = $("#au-form");
-    f.onsubmit = function (e) {
-      e.preventDefault();
-      var email = f.email ? f.email.value.trim().toLowerCase() : "", pw = f.password ? f.password.value : "";
-      var btn = f.querySelector("button"); btn.disabled = true;
-      var p = mode === "login" ? Auth.signIn(email, pw).then(afterLogin)
-        : mode === "signup" ? Auth.signUp(email, pw).then(function (d) {
-          if (d.access_token) return afterLogin();
-          authScreen("login", "Compte créé. Ouvrez l'email de confirmation reçu, cliquez sur le lien, puis connectez-vous.");
-        })
-        : mode === "forgot" ? Auth.recover(email).then(function () { authScreen("login", "Si ce compte existe, un email avec un lien de réinitialisation a été envoyé."); })
-        : Auth.setPassword(pw).then(function () { toast("Mot de passe modifié"); return afterLogin(); });
-      p.catch(function (err) { btn.disabled = false; authScreen(mode, err.message, true); });
-    };
-  }
-
-  function afterLogin() {
-    return Store.me().then(function (m) {
-      if (!m) return authScreen("denied");
-      member = m;
-      adminUnlocked = !!m.is_admin;
-      currentTeacher = m.teacher_id || "";
-      if (adminUnlocked && localStorage.getItem("salles-tp-teacher")) currentTeacher = localStorage.getItem("salles-tp-teacher");
-      $("#auth").hidden = true;
-      $("#user-box").hidden = false;
-      $("#user-email").textContent = m.email + (m.is_admin ? " · admin" : "");
-      return start();
-    }).catch(function (e) { authScreen("login", e.message, true); });
-  }
-
-  if (!AUTH) { start(); return; }
-  $("#logout").onclick = function () { Auth.signOut(); location.reload(); };
-  Auth.consumeRedirect().then(function (r) {
-    if (r && r.error) return authScreen("login", r.error, true);
-    if (r && r.type === "recovery") return authScreen("reset");
-    if (Auth.hasSession()) return afterLogin();
-    authScreen("login");
-  }).catch(function (e) { authScreen("login", e.message, true); });
+  /* Lien enseignant : …/#cle=XXXX. La clé est retirée aussitôt de la barre d'adresse. */
+  var linkKey = /^#cle=(.+)$/.exec(location.hash);
+  if (linkKey) history.replaceState(null, "", location.pathname + location.search);
+  start().then(function () {
+    if (linkKey && SHARED && S) activateKey(decodeURIComponent(linkKey[1])).catch(function (e) { toast(e.message, true); });
+  });
 })();

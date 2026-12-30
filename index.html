@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Planning et réservation des salles de TP de Physique-Chimie, 2026-2027">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
   <title>Salles de TP 2026-2027 · Planning et réservations</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+  <link rel="icon" href="img/app-logo.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-logo">🧪</span>
+      <img class="brand-logo" src="img/app-logo.png" alt="">
       <div>
         <div class="brand-title">Salles de TP</div>
         <div class="brand-sub" id="brand-sub">Espace enseignants</div>
@@ -29,10 +31,7 @@
       <label for="teacher-select">Professeur</label>
       <select id="teacher-select"></select>
     </div>
-    <div class="user-box" id="user-box" hidden>
-      <span id="user-email"></span>
-      <button id="logout" title="Se déconnecter">Déconnexion</button>
-    </div>
+    <button id="access" class="access" hidden></button>
   </header>
 
   <main>
@@ -48,6 +47,7 @@
           <span class="muted" id="week-number"></span>
         </div>
         <div class="filters">
+          <input type="search" id="search" placeholder="Professeur, classe ou TP…" aria-label="Rechercher dans la semaine">
           <select id="room-filter"><option value="">Toutes les salles</option></select>
           <select id="holiday-jump"><option value="">Vacances et jours fériés…</option></select>
           <label class="check"><input type="checkbox" id="mine-only"> Mes réservations</label>
@@ -58,7 +58,7 @@
           <span class="stat" id="stat-next" title="Prochaine réservation du professeur sélectionné">—</span>
         </div>
         <div class="actions">
-          <button id="print-week" title="Exporter la semaine en PDF (impression)">Exporter PDF</button>
+          <button id="print-week" title="Exporter une ou plusieurs semaines en PDF">Exporter PDF</button>
           <button class="primary" id="new-res">+ Nouvelle réservation</button>
         </div>
       </div>
@@ -81,13 +81,12 @@
     <section class="view scroll" id="view-admin"></section>
   </main>
 
-  <div id="auth" hidden></div>
+  <div id="print-area" aria-hidden="true"></div>
   <dialog id="modal"><form method="dialog" id="modal-form"></form></dialog>
   <div id="toast" role="status"></div>
 
   <script src="js/config.js"></script>
   <script src="js/data.js"></script>
-  <script src="js/auth.js"></script>
   <script src="js/store.js"></script>
   <script src="js/app.js"></script>
 </body>
