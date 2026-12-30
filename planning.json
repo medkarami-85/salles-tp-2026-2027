@@ -1,0 +1,1028 @@
+{
+ "version": 1,
+ "settings": {
+  "schoolName": "Lycée Mohammed VI d'Excellence",
+  "year": "2026-2027",
+  "yearStart": "2026-09-07",
+  "yearEnd": "2027-06-30",
+  "adminPin": "2026",
+  "saturdayAfternoon": true
+ },
+ "rooms": [
+  {
+   "id": "meca",
+   "name": "Mécanique",
+   "icon": "⚙",
+   "color": "#2563eb",
+   "capacity": 24,
+   "equipment": "Rails à coussin d'air, chronomètres, dynamomètres, capteurs de position"
+  },
+  {
+   "id": "opti",
+   "name": "Optique",
+   "icon": "◉",
+   "color": "#7c3aed",
+   "capacity": 24,
+   "equipment": "Bancs d'optique, lentilles, lasers, spectroscopes, fibres"
+  },
+  {
+   "id": "elec",
+   "name": "Électronique",
+   "icon": "⌁",
+   "color": "#0891b2",
+   "capacity": 24,
+   "equipment": "Oscilloscopes, GBF, multimètres, alimentations, cartes d'acquisition"
+  },
+  {
+   "id": "chim1",
+   "name": "Chimie 1",
+   "icon": "◒",
+   "color": "#16a34a",
+   "capacity": 24,
+   "equipment": "Paillasses, hotte, burettes, pH-mètres, conductimètres"
+  },
+  {
+   "id": "chim2",
+   "name": "Chimie 2",
+   "icon": "◓",
+   "color": "#ca8a04",
+   "capacity": 24,
+   "equipment": "Paillasses, hotte, verrerie, spectrophotomètre, balances"
+  },
+  {
+   "id": "tpc",
+   "name": "TP cours",
+   "icon": "▤",
+   "color": "#db2777",
+   "capacity": 36,
+   "equipment": "Salle mixte cours + manipulations de démonstration, vidéoprojecteur"
+  }
+ ],
+ "slots": [
+  {
+   "id": "matin",
+   "label": "Matin",
+   "start": "08:00",
+   "end": "12:00"
+  },
+  {
+   "id": "apres-midi",
+   "label": "Après-midi",
+   "start": "14:00",
+   "end": "18:00"
+  }
+ ],
+ "teachers": [
+  {
+   "id": "t1",
+   "name": "Abdellatif OUAHDANI",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t2",
+   "name": "Said Elomrani",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t3",
+   "name": "KOURRAD HASSAN",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t4",
+   "name": "Hafid NOURELISLAM",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t5",
+   "name": "EL FARROUJI Amine",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t6",
+   "name": "Youssof ELBALLAL",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t7",
+   "name": "Mouhcine ALOUAH",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t8",
+   "name": "KARAMI Mohamed",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t9",
+   "name": "Bouchaib ED-DAIF",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t10",
+   "name": "Khalid EL FADILI",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t11",
+   "name": "MOUATARI F SAID",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t12",
+   "name": "Mohamed AIT TAIB",
+   "subject": "Physique-Chimie"
+  },
+  {
+   "id": "t13",
+   "name": "LAGLIL Abdellah",
+   "subject": "Physique-Chimie"
+  }
+ ],
+ "attributions": [
+  {
+   "id": "at1",
+   "teacherId": "t1",
+   "className": "2SMA1",
+   "subject": ""
+  },
+  {
+   "id": "at2",
+   "teacherId": "t1",
+   "className": "2SMA2",
+   "subject": ""
+  },
+  {
+   "id": "at3",
+   "teacherId": "t2",
+   "className": "2SMA3",
+   "subject": ""
+  },
+  {
+   "id": "at4",
+   "teacherId": "t2",
+   "className": "2SMA4",
+   "subject": ""
+  },
+  {
+   "id": "at5",
+   "teacherId": "t3",
+   "className": "2SMA5",
+   "subject": ""
+  },
+  {
+   "id": "at6",
+   "teacherId": "t3",
+   "className": "2SMA6",
+   "subject": ""
+  },
+  {
+   "id": "at7",
+   "teacherId": "t4",
+   "className": "2SMB1",
+   "subject": ""
+  },
+  {
+   "id": "at8",
+   "teacherId": "t4",
+   "className": "2SMB2",
+   "subject": ""
+  },
+  {
+   "id": "at9",
+   "teacherId": "t5",
+   "className": "2SP",
+   "subject": ""
+  },
+  {
+   "id": "at10",
+   "teacherId": "t5",
+   "className": "TCS5",
+   "subject": ""
+  },
+  {
+   "id": "at11",
+   "teacherId": "t5",
+   "className": "TCS6",
+   "subject": ""
+  },
+  {
+   "id": "at12",
+   "teacherId": "t6",
+   "className": "1STM",
+   "subject": ""
+  },
+  {
+   "id": "at13",
+   "teacherId": "t6",
+   "className": "2STE1",
+   "subject": ""
+  },
+  {
+   "id": "at14",
+   "teacherId": "t6",
+   "className": "2STE2",
+   "subject": ""
+  },
+  {
+   "id": "at15",
+   "teacherId": "t7",
+   "className": "1STE3",
+   "subject": ""
+  },
+  {
+   "id": "at16",
+   "teacherId": "t7",
+   "className": "2STE3",
+   "subject": ""
+  },
+  {
+   "id": "at17",
+   "teacherId": "t7",
+   "className": "2STM1",
+   "subject": ""
+  },
+  {
+   "id": "at18",
+   "teacherId": "t8",
+   "className": "1STE1",
+   "subject": ""
+  },
+  {
+   "id": "at19",
+   "teacherId": "t8",
+   "className": "1STE2",
+   "subject": ""
+  },
+  {
+   "id": "at20",
+   "teacherId": "t8",
+   "className": "TCS1",
+   "subject": ""
+  },
+  {
+   "id": "at21",
+   "teacherId": "t9",
+   "className": "1SC EXP",
+   "subject": ""
+  },
+  {
+   "id": "at22",
+   "teacherId": "t9",
+   "className": "TCS3",
+   "subject": ""
+  },
+  {
+   "id": "at23",
+   "teacherId": "t9",
+   "className": "TCS4",
+   "subject": ""
+  },
+  {
+   "id": "at24",
+   "teacherId": "t10",
+   "className": "1SM7",
+   "subject": ""
+  },
+  {
+   "id": "at25",
+   "teacherId": "t10",
+   "className": "1SM8",
+   "subject": ""
+  },
+  {
+   "id": "at26",
+   "teacherId": "t10",
+   "className": "TCS2",
+   "subject": ""
+  },
+  {
+   "id": "at27",
+   "teacherId": "t11",
+   "className": "1SM5",
+   "subject": ""
+  },
+  {
+   "id": "at28",
+   "teacherId": "t11",
+   "className": "1SM6",
+   "subject": ""
+  },
+  {
+   "id": "at29",
+   "teacherId": "t11",
+   "className": "TCS8",
+   "subject": ""
+  },
+  {
+   "id": "at30",
+   "teacherId": "t12",
+   "className": "1SM3",
+   "subject": ""
+  },
+  {
+   "id": "at31",
+   "teacherId": "t12",
+   "className": "1SM4",
+   "subject": ""
+  },
+  {
+   "id": "at32",
+   "teacherId": "t12",
+   "className": "TCS7",
+   "subject": ""
+  },
+  {
+   "id": "at33",
+   "teacherId": "t13",
+   "className": "1SM1",
+   "subject": ""
+  },
+  {
+   "id": "at34",
+   "teacherId": "t13",
+   "className": "1SM2",
+   "subject": ""
+  },
+  {
+   "id": "at35",
+   "teacherId": "t13",
+   "className": "TCS9",
+   "subject": ""
+  }
+ ],
+ "holidays": [
+  {
+   "id": "h1",
+   "label": "1re période intermédiaire",
+   "start": "2026-10-18",
+   "end": "2026-10-25",
+   "tentative": false
+  },
+  {
+   "id": "h2",
+   "label": "Fête de l'Unité",
+   "start": "2026-10-31",
+   "end": "2026-10-31",
+   "tentative": false
+  },
+  {
+   "id": "h3",
+   "label": "Marche Verte",
+   "start": "2026-11-06",
+   "end": "2026-11-06",
+   "tentative": false
+  },
+  {
+   "id": "h4",
+   "label": "Fête de l'Indépendance",
+   "start": "2026-11-18",
+   "end": "2026-11-18",
+   "tentative": false
+  },
+  {
+   "id": "h5",
+   "label": "2e période intermédiaire",
+   "start": "2026-12-06",
+   "end": "2026-12-13",
+   "tentative": false
+  },
+  {
+   "id": "h6",
+   "label": "Nouvel An",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "tentative": false
+  },
+  {
+   "id": "h7",
+   "label": "Manifeste de l'Indépendance",
+   "start": "2027-01-11",
+   "end": "2027-01-11",
+   "tentative": false
+  },
+  {
+   "id": "h8",
+   "label": "Nouvel An amazigh",
+   "start": "2027-01-14",
+   "end": "2027-01-14",
+   "tentative": false
+  },
+  {
+   "id": "h9",
+   "label": "Vacances de mi-année",
+   "start": "2027-01-24",
+   "end": "2027-01-31",
+   "tentative": false
+  },
+  {
+   "id": "h10",
+   "label": "Aïd Al-Fitr",
+   "start": "2027-03-07",
+   "end": "2027-03-10",
+   "tentative": true
+  },
+  {
+   "id": "h11",
+   "label": "3e période intermédiaire",
+   "start": "2027-03-21",
+   "end": "2027-03-28",
+   "tentative": false
+  },
+  {
+   "id": "h12",
+   "label": "Fête du Travail",
+   "start": "2027-05-01",
+   "end": "2027-05-01",
+   "tentative": false
+  },
+  {
+   "id": "h13",
+   "label": "4e période intermédiaire",
+   "start": "2027-05-09",
+   "end": "2027-05-16",
+   "tentative": false
+  },
+  {
+   "id": "h14",
+   "label": "Aïd Al-Adha",
+   "start": "2027-05-15",
+   "end": "2027-05-17",
+   "tentative": true
+  },
+  {
+   "id": "h15",
+   "label": "Nouvel An de l'Hégire",
+   "start": "2027-06-05",
+   "end": "2027-06-05",
+   "tentative": true
+  }
+ ],
+ "fiches": [
+  {
+   "id": "f12",
+   "title": "Fiche TP - Table à coussin d'air - Rotation",
+   "levels": [
+    "1sm"
+   ],
+   "weekStart": "2026-10-05",
+   "weekCount": 2,
+   "file": {
+    "name": "Fiche TP - Table à coussin d'air - Rotation.pdf",
+    "size": 113206,
+    "url": "https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/experimental-documents/download?id=12"
+   }
+  },
+  {
+   "id": "f4",
+   "title": "Fiche TP_Loi de Boyle-Mariotte",
+   "levels": [
+    "1sm"
+   ],
+   "weekStart": "2026-10-05",
+   "weekCount": 2,
+   "file": {
+    "name": "Fiche TP_Loi de Boyle-Mariotte.pdf",
+    "size": 210035,
+    "url": "https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/experimental-documents/download?id=4"
+   }
+  },
+  {
+   "id": "f5",
+   "title": "Fiche TP_Loi de Boyle-Mariotte",
+   "levels": [
+    "1stem",
+    "1sexp"
+   ],
+   "weekStart": "2026-10-05",
+   "weekCount": 2,
+   "file": {
+    "name": "Fiche TP_Loi de Boyle-Mariotte.pdf",
+    "size": 210035,
+    "url": "https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/experimental-documents/download?id=5"
+   }
+  },
+  {
+   "id": "f9",
+   "title": "Fiche TP - Propagation d’une onde lumineuse",
+   "levels": [
+    "2smab",
+    "2pc"
+   ],
+   "weekStart": "2026-10-05",
+   "weekCount": 2,
+   "file": {
+    "name": "Fiche TP - Propagation d’une onde lumineuse.pdf",
+    "size": 203123,
+    "url": "https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/experimental-documents/download?id=9"
+   }
+  },
+  {
+   "id": "f7",
+   "title": "TP-Cours N°3 réactions s'éffectuant dans 2 sens",
+   "levels": [
+    "2smab",
+    "2pc"
+   ],
+   "weekStart": "2026-10-05",
+   "weekCount": 2,
+   "file": {
+    "name": "TP-Cours N°3 réactions s'éffectuant dans 2 sens.pdf",
+    "size": 488405,
+    "url": "https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/experimental-documents/download?id=7"
+   }
+  },
+  {
+   "id": "f6",
+   "title": "TP N°2 Suivi d'une transformation chimique",
+   "levels": [
+    "2smab",
+    "2pc"
+   ],
+   "weekStart": "2026-10-05",
+   "weekCount": 2,
+   "file": {
+    "name": "TP N°2 Suivi d'une transformation chimique.pdf",
+    "size": 432732,
+    "url": "https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/experimental-documents/download?id=6"
+   }
+  },
+  {
+   "id": "f11",
+   "title": "Fiche TP - Propagation d’une onde lumineuse",
+   "levels": [
+    "2stem"
+   ],
+   "weekStart": "2026-10-05",
+   "weekCount": 2,
+   "file": {
+    "name": "Fiche TP - Propagation d’une onde lumineuse.pdf",
+    "size": 203123,
+    "url": "https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/experimental-documents/download?id=11"
+   }
+  },
+  {
+   "id": "f10",
+   "title": "Fiche TP - LEs ondes mécaniques",
+   "levels": [
+    "2stem"
+   ],
+   "weekStart": "2026-10-05",
+   "weekCount": 2,
+   "file": {
+    "name": "Fiche TP - LEs ondes mécaniques.pdf",
+    "size": 223951,
+    "url": "https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/experimental-documents/download?id=10"
+   }
+  },
+  {
+   "id": "f3",
+   "title": "FicheTP -Extraction et identification des espèces chimiques",
+   "levels": [
+    "tcs"
+   ],
+   "weekStart": "2026-10-05",
+   "weekCount": 2,
+   "file": {
+    "name": "FicheTP -Extraction et identification des espèces chimiques.pdf",
+    "size": 203967,
+    "url": "https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/experimental-documents/download?id=3"
+   }
+  },
+  {
+   "id": "f2",
+   "title": "Fiche TP - Les espèces chimiques",
+   "levels": [
+    "tcs"
+   ],
+   "weekStart": "2026-10-05",
+   "weekCount": 2,
+   "file": {
+    "name": "Fiche TP - Les espèces chimiques.pdf",
+    "size": 199722,
+    "url": "https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/experimental-documents/download?id=2"
+   }
+  }
+ ],
+ "reservations": [
+{"id":"r226","teacherId":"t8","className":"TCS1","date":"2026-09-07","slotId":"apres-midi","roomId":"chim2","topic":"Les especes chimiques (tests de mise en évidence)","withoutTp":false,"createdAt":"2026-09-21T12:34:51Z"},
+{"id":"r117","teacherId":"t11","className":"1SM5","date":"2026-09-08","slotId":"matin","roomId":"elec","topic":"","withoutTp":false,"createdAt":"2026-09-08T22:15:48Z"},
+{"id":"r78","teacherId":"t2","className":"2SMA3","date":"2026-09-09","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-09-07T19:13:31Z"},
+{"id":"r99","teacherId":"t6","className":"2STE2","date":"2026-09-09","slotId":"matin","roomId":"chim1","topic":"Transformations lentes et transformations rapides","withoutTp":false,"createdAt":"2026-09-07T22:15:36Z"},
+{"id":"r76","teacherId":"t2","className":"2SMA3","date":"2026-09-09","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-07T19:12:06Z"},
+{"id":"r118","teacherId":"t11","className":"1SM5","date":"2026-09-09","slotId":"matin","roomId":"elec","topic":"","withoutTp":false,"createdAt":"2026-09-08T22:16:34Z"},
+{"id":"r104","teacherId":"t13","className":"1SM1","date":"2026-09-09","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-08T14:41:45Z"},
+{"id":"r95","teacherId":"t1","className":"2SMA2","date":"2026-09-10","slotId":"matin","roomId":"chim1","topic":"Transformations rapides et lentes","withoutTp":false,"createdAt":"2026-09-07T21:11:05Z"},
+{"id":"r105","teacherId":"t13","className":"1SM1","date":"2026-09-10","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-08T14:42:30Z"},
+{"id":"r131","teacherId":"t10","className":"1SM7","date":"2026-09-10","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-09T00:47:39Z"},
+{"id":"r102","teacherId":"t6","className":"1STM","date":"2026-09-10","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-08T10:25:12Z"},
+{"id":"r77","teacherId":"t2","className":"2SMA3","date":"2026-09-11","slotId":"matin","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-07T19:12:28Z"},
+{"id":"r106","teacherId":"t13","className":"1SM1","date":"2026-09-11","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-08T14:43:45Z"},
+{"id":"r132","teacherId":"t10","className":"1SM7","date":"2026-09-11","slotId":"matin","roomId":"elec","topic":"","withoutTp":false,"createdAt":"2026-09-09T00:48:42Z"},
+{"id":"r129","teacherId":"t7","className":"1STE3","date":"2026-09-11","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-08T22:46:43Z"},
+{"id":"r110","teacherId":"t8","className":"1STE2","date":"2026-09-11","slotId":"matin","roomId":"tpc","topic":"Vérification de la loi de Boyle -Mariotte","withoutTp":false,"createdAt":"2026-09-08T19:34:44Z"},
+{"id":"r96","teacherId":"t1","className":"2SMA1","date":"2026-09-12","slotId":"matin","roomId":"chim1","topic":"Transformations rapides et lentes","withoutTp":false,"createdAt":"2026-09-07T21:12:10Z"},
+{"id":"r93","teacherId":"t5","className":"2SP","date":"2026-09-12","slotId":"matin","roomId":"chim2","topic":"Transformations lentes et rapides, facteurs cinétique","withoutTp":false,"createdAt":"2026-09-07T21:06:30Z"},
+{"id":"r83","teacherId":"t3","className":"2SMA6","date":"2026-09-12","slotId":"matin","roomId":"meca","topic":"OMP","withoutTp":false,"createdAt":"2026-09-07T19:40:48Z"},
+{"id":"r133","teacherId":"t10","className":"1SM7","date":"2026-09-12","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-09T00:49:06Z"},
+{"id":"r84","teacherId":"t3","className":"2SMA5","date":"2026-09-14","slotId":"matin","roomId":"meca","topic":"OMP","withoutTp":false,"createdAt":"2026-09-07T19:41:30Z"},
+{"id":"r124","teacherId":"t11","className":"1SM5","date":"2026-09-14","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-08T22:41:22Z"},
+{"id":"r100","teacherId":"t6","className":"2STE1","date":"2026-09-15","slotId":"matin","roomId":"chim1","topic":"Transformations lentes et transformations rapides","withoutTp":false,"createdAt":"2026-09-07T22:20:14Z"},
+{"id":"r75","teacherId":"t7","className":"2STE3","date":"2026-09-15","slotId":"matin","roomId":"chim2","topic":"Réaction lente et rapide","withoutTp":false,"createdAt":"2026-09-07T17:32:38Z"},
+{"id":"r119","teacherId":"t4","className":"2SMB1","date":"2026-09-15","slotId":"matin","roomId":"meca","topic":"TPcours ondes mecaniques","withoutTp":false,"createdAt":"2026-09-08T22:21:30Z"},
+{"id":"r112","teacherId":"t8","className":"1STE1","date":"2026-09-15","slotId":"matin","roomId":"tpc","topic":"Vérification de la loi de Boyle -Mariotte","withoutTp":false,"createdAt":"2026-09-08T19:39:09Z"},
+{"id":"r101","teacherId":"t6","className":"2STE2","date":"2026-09-16","slotId":"matin","roomId":"chim1","topic":"Suivi temporel d’une transformation chimique","withoutTp":false,"createdAt":"2026-09-07T22:22:54Z"},
+{"id":"r79","teacherId":"t2","className":"2SMA3","date":"2026-09-16","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-07T19:13:57Z"},
+{"id":"r107","teacherId":"t13","className":"1SM1","date":"2026-09-16","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-08T14:45:05Z"},
+{"id":"r125","teacherId":"t11","className":"1SM5","date":"2026-09-16","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-08T22:41:52Z"},
+{"id":"r97","teacherId":"t1","className":"2SMA2","date":"2026-09-17","slotId":"matin","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-07T21:14:21Z"},
+{"id":"r103","teacherId":"t6","className":"1STM","date":"2026-09-17","slotId":"matin","roomId":"chim2","topic":"Loi de Boyle Mariotte","withoutTp":false,"createdAt":"2026-09-08T10:26:35Z"},
+{"id":"r108","teacherId":"t13","className":"1SM1","date":"2026-09-17","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-08T14:45:55Z"},
+{"id":"r138","teacherId":"t10","className":"1SM7","date":"2026-09-17","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-15T08:14:18Z"},
+{"id":"r145","teacherId":"t11","className":"1SM5","date":"2026-09-17","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-16T07:34:21Z"},
+{"id":"r109","teacherId":"t13","className":"1SM1","date":"2026-09-18","slotId":"matin","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-08T14:46:32Z"},
+{"id":"r80","teacherId":"t2","className":"2SMA3","date":"2026-09-18","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-07T19:14:10Z"},
+{"id":"r120","teacherId":"t4","className":"2SMB2","date":"2026-09-18","slotId":"matin","roomId":"meca","topic":"TP coiurs ondes mécaniques","withoutTp":false,"createdAt":"2026-09-08T22:22:36Z"},
+{"id":"r139","teacherId":"t10","className":"1SM7","date":"2026-09-18","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-15T08:15:09Z"},
+{"id":"r113","teacherId":"t8","className":"1STE2","date":"2026-09-18","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-09-08T19:40:25Z"},
+{"id":"r98","teacherId":"t1","className":"2SMA1","date":"2026-09-19","slotId":"matin","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-07T21:14:38Z"},
+{"id":"r94","teacherId":"t5","className":"2SP","date":"2026-09-19","slotId":"matin","roomId":"chim2","topic":"Suivi d’une transformation chimique","withoutTp":false,"createdAt":"2026-09-07T21:07:04Z"},
+{"id":"r85","teacherId":"t3","className":"2SMA6","date":"2026-09-19","slotId":"matin","roomId":"meca","topic":"OMPP","withoutTp":false,"createdAt":"2026-09-07T19:42:02Z"},
+{"id":"r140","teacherId":"t10","className":"1SM7","date":"2026-09-19","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-15T08:16:00Z"},
+{"id":"r227","teacherId":"t8","className":"TCS1","date":"2026-09-21","slotId":"apres-midi","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-21T12:35:24Z"},
+{"id":"r184","teacherId":"t5","className":"TCS5","date":"2026-09-21","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-20T15:40:48Z"},
+{"id":"r206","teacherId":"t1","className":"2SMA1","date":"2026-09-21","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-20T22:09:20Z"},
+{"id":"r86","teacherId":"t3","className":"2SMA5","date":"2026-09-21","slotId":"matin","roomId":"opti","topic":"Ondes lumineuses","withoutTp":false,"createdAt":"2026-09-07T19:44:25Z"},
+{"id":"r241","teacherId":"t11","className":"1SM5","date":"2026-09-22","slotId":"apres-midi","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-21T14:10:23Z"},
+{"id":"r208","teacherId":"t10","className":"1SM7","date":"2026-09-22","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-21T10:15:08Z"},
+{"id":"r159","teacherId":"t7","className":"2STE3","date":"2026-09-22","slotId":"matin","roomId":"chim1","topic":"Cinétique","withoutTp":false,"createdAt":"2026-09-17T17:48:20Z"},
+{"id":"r257","teacherId":"t12","className":"1SM3","date":"2026-09-22","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:35:15Z"},
+{"id":"r185","teacherId":"t5","className":"TCS6","date":"2026-09-22","slotId":"matin","roomId":"elec","topic":"","withoutTp":false,"createdAt":"2026-09-20T15:43:24Z"},
+{"id":"r180","teacherId":"t6","className":"2STE1","date":"2026-09-22","slotId":"matin","roomId":"meca","topic":"OMP","withoutTp":false,"createdAt":"2026-09-18T17:30:21Z"},
+{"id":"r121","teacherId":"t4","className":"2SMB1","date":"2026-09-22","slotId":"matin","roomId":"opti","topic":"ondes mecaniques","withoutTp":false,"createdAt":"2026-09-08T22:23:50Z"},
+{"id":"r228","teacherId":"t8","className":"1STE1","date":"2026-09-22","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-21T12:35:52Z"},
+{"id":"r251","teacherId":"t13","className":"1SM1","date":"2026-09-23","slotId":"matin","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:04:35Z"},
+{"id":"r242","teacherId":"t11","className":"1SM5","date":"2026-09-23","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-21T14:11:01Z"},
+{"id":"r81","teacherId":"t2","className":"2SMA3","date":"2026-09-23","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-07T19:14:27Z"},
+{"id":"r169","teacherId":"t6","className":"2STE2","date":"2026-09-23","slotId":"matin","roomId":"opti","topic":"OMP","withoutTp":false,"createdAt":"2026-09-17T22:24:55Z"},
+{"id":"r236","teacherId":"t9","className":"1SC EXP","date":"2026-09-23","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-21T13:11:41Z"},
+{"id":"r267","teacherId":"t7","className":"2STM1","date":"2026-09-24","slotId":"apres-midi","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-24T10:55:58Z"},
+{"id":"r258","teacherId":"t12","className":"1SM4","date":"2026-09-24","slotId":"apres-midi","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:36:02Z"},
+{"id":"r266","teacherId":"t4","className":"2SMB2","date":"2026-09-24","slotId":"apres-midi","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-24T10:54:55Z"},
+{"id":"r238","teacherId":"t9","className":"TCS4","date":"2026-09-24","slotId":"matin","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-21T13:14:54Z"},
+{"id":"r222","teacherId":"t6","className":"1STM","date":"2026-09-24","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-21T12:27:07Z"},
+{"id":"r163","teacherId":"t1","className":"2SMA1","date":"2026-09-24","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-17T20:24:53Z"},
+{"id":"r252","teacherId":"t13","className":"TCS9","date":"2026-09-24","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:05:08Z"},
+{"id":"r211","teacherId":"t10","className":"1SM7","date":"2026-09-24","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-21T10:20:35Z"},
+{"id":"r253","teacherId":"t13","className":"1SM2","date":"2026-09-25","slotId":"matin","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:06:27Z"},
+{"id":"r229","teacherId":"t8","className":"1STE1","date":"2026-09-25","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-21T12:36:23Z"},
+{"id":"r224","teacherId":"t7","className":"1STE3","date":"2026-09-25","slotId":"matin","roomId":"elec","topic":"","withoutTp":false,"createdAt":"2026-09-21T12:33:22Z"},
+{"id":"r82","teacherId":"t2","className":"2SMA3","date":"2026-09-25","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-07T19:14:41Z"},
+{"id":"r123","teacherId":"t4","className":"2SMB2","date":"2026-09-25","slotId":"matin","roomId":"opti","topic":"ondes","withoutTp":false,"createdAt":"2026-09-08T22:25:26Z"},
+{"id":"r213","teacherId":"t10","className":"1SM7","date":"2026-09-25","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-21T10:21:11Z"},
+{"id":"r239","teacherId":"t9","className":"TCS3","date":"2026-09-26","slotId":"matin","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-21T13:15:46Z"},
+{"id":"r237","teacherId":"t9","className":"TCS3","date":"2026-09-26","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-21T13:13:41Z"},
+{"id":"r148","teacherId":"t5","className":"2SP","date":"2026-09-26","slotId":"matin","roomId":"meca","topic":"Les ondes","withoutTp":false,"createdAt":"2026-09-17T08:25:57Z"},
+{"id":"r146","teacherId":"t3","className":"2SMA6","date":"2026-09-26","slotId":"matin","roomId":"opti","topic":"Ondes lumineuses","withoutTp":false,"createdAt":"2026-09-17T06:37:42Z"},
+{"id":"r164","teacherId":"t1","className":"2SMA1","date":"2026-09-26","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-17T20:25:32Z"},
+{"id":"r230","teacherId":"t8","className":"TCS1","date":"2026-09-28","slotId":"apres-midi","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-21T12:36:51Z"},
+{"id":"r261","teacherId":"t12","className":"1SM3","date":"2026-09-28","slotId":"apres-midi","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:39:19Z"},
+{"id":"r269","teacherId":"t5","className":"TCS5","date":"2026-09-28","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-28T13:41:49Z"},
+{"id":"r88","teacherId":"t3","className":"2SMA5","date":"2026-09-28","slotId":"matin","roomId":"chim1","topic":"Transformations rapides et lentes","withoutTp":false,"createdAt":"2026-09-07T19:51:38Z"},
+{"id":"r286","teacherId":"t8","className":"1STE1","date":"2026-09-28","slotId":"matin","roomId":"chim2","topic":"Loi de boyle Mariotte","withoutTp":false,"createdAt":"2026-10-02T14:37:37Z"},
+{"id":"r207","teacherId":"t1","className":"2SMA1","date":"2026-09-28","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-20T22:09:58Z"},
+{"id":"r259","teacherId":"t12","className":"TCS8","date":"2026-09-28","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:37:24Z"},
+{"id":"r243","teacherId":"t11","className":"1SM5","date":"2026-09-28","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-21T14:11:22Z"},
+{"id":"r244","teacherId":"t11","className":"TCS8","date":"2026-09-29","slotId":"apres-midi","roomId":"meca","topic":"Pas de TP","withoutTp":false,"createdAt":"2026-09-21T14:12:36Z"},
+{"id":"r214","teacherId":"t10","className":"1SM7","date":"2026-09-29","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-21T10:21:50Z"},
+{"id":"r181","teacherId":"t4","className":"2SMB1","date":"2026-09-29","slotId":"matin","roomId":"chim1","topic":"cinetique","withoutTp":false,"createdAt":"2026-09-18T18:50:53Z"},
+{"id":"r231","teacherId":"t8","className":"1STE1","date":"2026-09-29","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-21T12:37:23Z"},
+{"id":"r260","teacherId":"t12","className":"1SM3","date":"2026-09-29","slotId":"matin","roomId":"elec","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:38:54Z"},
+{"id":"r160","teacherId":"t7","className":"2STE3","date":"2026-09-29","slotId":"matin","roomId":"meca","topic":"Les ondes","withoutTp":false,"createdAt":"2026-09-17T18:08:15Z"},
+{"id":"r171","teacherId":"t6","className":"2STE1","date":"2026-09-29","slotId":"matin","roomId":"opti","topic":"OMPP","withoutTp":false,"createdAt":"2026-09-17T22:26:54Z"},
+{"id":"r187","teacherId":"t5","className":"TCS6","date":"2026-09-29","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-20T15:44:42Z"},
+{"id":"r254","teacherId":"t13","className":"1SM1","date":"2026-09-30","slotId":"matin","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:07:05Z"},
+{"id":"r142","teacherId":"t2","className":"2SMA3","date":"2026-09-30","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-15T18:06:06Z"},
+{"id":"r270","teacherId":"t9","className":"1SC EXP","date":"2026-09-30","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-28T21:11:32Z"},
+{"id":"r271","teacherId":"t9","className":"1SC EXP","date":"2026-09-30","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-28T21:13:31Z"},
+{"id":"r172","teacherId":"t6","className":"2STE2","date":"2026-09-30","slotId":"matin","roomId":"opti","topic":"OMPP","withoutTp":false,"createdAt":"2026-09-17T22:27:07Z"},
+{"id":"r245","teacherId":"t11","className":"1SM5","date":"2026-09-30","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-21T14:13:05Z"},
+{"id":"r262","teacherId":"t12","className":"1SM4","date":"2026-10-01","slotId":"apres-midi","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:39:39Z"},
+{"id":"r315","teacherId":"t7","className":"1STE3","date":"2026-10-01","slotId":"apres-midi","roomId":"opti","topic":"","withoutTp":true,"createdAt":"2026-10-03T16:14:24Z"},
+{"id":"r255","teacherId":"t13","className":"TCS9","date":"2026-10-01","slotId":"matin","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:07:38Z"},
+{"id":"r165","teacherId":"t1","className":"2SMA1","date":"2026-10-01","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-17T20:26:23Z"},
+{"id":"r223","teacherId":"t6","className":"1STM","date":"2026-10-01","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-21T12:30:09Z"},
+{"id":"r215","teacherId":"t10","className":"1SM7","date":"2026-10-01","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-21T10:22:15Z"},
+{"id":"r182","teacherId":"t4","className":"2SMB1","date":"2026-10-02","slotId":"matin","roomId":"chim1","topic":"cinetique","withoutTp":false,"createdAt":"2026-09-18T18:51:49Z"},
+{"id":"r232","teacherId":"t8","className":"1STE2","date":"2026-10-02","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-21T12:37:52Z"},
+{"id":"r256","teacherId":"t13","className":"1SM2","date":"2026-10-02","slotId":"matin","roomId":"elec","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:08:19Z"},
+{"id":"r143","teacherId":"t2","className":"2SMA3","date":"2026-10-02","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-15T18:06:20Z"},
+{"id":"r225","teacherId":"t7","className":"1STE3","date":"2026-10-02","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-21T12:34:05Z"},
+{"id":"r216","teacherId":"t10","className":"1SM7","date":"2026-10-02","slotId":"matin","roomId":"tpc","topic":"","withoutTp":false,"createdAt":"2026-09-21T10:22:30Z"},
+{"id":"r89","teacherId":"t3","className":"2SMA6","date":"2026-10-03","slotId":"matin","roomId":"chim1","topic":"Transformations rapides et lentes","withoutTp":false,"createdAt":"2026-09-07T19:52:10Z"},
+{"id":"r166","teacherId":"t1","className":"2SMA1","date":"2026-10-03","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-17T20:26:51Z"},
+{"id":"r268","teacherId":"t5","className":"2SP","date":"2026-10-03","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-27T11:50:51Z"},
+{"id":"r233","teacherId":"t8","className":"TCS1","date":"2026-10-05","slotId":"apres-midi","roomId":"chim2","topic":"Les especes chimiques (tests de mise en évidence)","withoutTp":false,"createdAt":"2026-09-21T12:39:31Z"},
+{"id":"r289","teacherId":"t5","className":"TCS5","date":"2026-10-05","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-10-03T13:05:10Z"},
+{"id":"r90","teacherId":"t3","className":"2SMA5","date":"2026-10-05","slotId":"matin","roomId":"chim1","topic":"","withoutTp":true,"createdAt":"2026-09-07T19:53:02Z"},
+{"id":"r246","teacherId":"t11","className":"1SM5","date":"2026-10-05","slotId":"matin","roomId":"chim2","topic":"","withoutTp":false,"createdAt":"2026-09-21T14:13:46Z"},
+{"id":"r265","teacherId":"t12","className":"TCS8","date":"2026-10-05","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:43:55Z"},
+{"id":"r280","teacherId":"t1","className":"2SMA1","date":"2026-10-05","slotId":"matin","roomId":"opti","topic":"Diffraction de la lumière","withoutTp":false,"createdAt":"2026-10-02T06:43:16Z"},
+{"id":"r247","teacherId":"t11","className":"TCS7","date":"2026-10-06","slotId":"apres-midi","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-09-21T14:14:43Z"},
+{"id":"r327","teacherId":"t11","className":"TCS8","date":"2026-10-06","slotId":"apres-midi","roomId":"chim1","topic":"Pas TP","withoutTp":false,"createdAt":"2026-10-03T20:01:15Z"},
+{"id":"r297","teacherId":"t10","className":"1SM7","date":"2026-10-06","slotId":"apres-midi","roomId":"meca","topic":"Table à coussin d air","withoutTp":false,"createdAt":"2026-10-03T13:14:47Z"},
+{"id":"r197","teacherId":"t11","className":"1SM5","date":"2026-10-06","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-09-20T16:29:48Z"},
+{"id":"r198","teacherId":"t11","className":"1SM5","date":"2026-10-06","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-09-20T16:30:08Z"},
+{"id":"r328","teacherId":"t4","className":"2SMB1","date":"2026-10-06","slotId":"matin","roomId":"cours","topic":"transformations dans les deux sens","withoutTp":false,"createdAt":"2026-10-04T10:54:46Z"},
+{"id":"r263","teacherId":"t12","className":"1SM3","date":"2026-10-06","slotId":"matin","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:41:07Z"},
+{"id":"r329","teacherId":"t4","className":"2SMB1","date":"2026-10-06","slotId":"matin","roomId":"chim2","topic":"transformations dans les deux sens","withoutTp":false,"createdAt":"2026-10-04T10:55:15Z"},
+{"id":"r234","teacherId":"t8","className":"1STE1","date":"2026-10-06","slotId":"matin","roomId":"elec","topic":"","withoutTp":true,"createdAt":"2026-09-21T12:39:50Z"},
+{"id":"r161","teacherId":"t7","className":"2STE3","date":"2026-10-06","slotId":"matin","roomId":"meca","topic":"","withoutTp":false,"createdAt":"2026-09-17T18:09:06Z"},
+{"id":"r272","teacherId":"t6","className":"2STE1","date":"2026-10-06","slotId":"matin","roomId":"opti","topic":"Diffraction d'une onde lumineuse","withoutTp":false,"createdAt":"2026-10-01T21:26:22Z"},
+{"id":"r291","teacherId":"t5","className":"TCS6","date":"2026-10-06","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-10-03T13:07:11Z"},
+{"id":"r199","teacherId":"t11","className":"1SM6","date":"2026-10-07","slotId":"matin","roomId":"chim1","topic":"Pas de TP","withoutTp":false,"createdAt":"2026-09-20T16:30:36Z"},
+{"id":"r321","teacherId":"t9","className":"1SC EXP","date":"2026-10-07","slotId":"matin","roomId":"elec","topic":"Table à coussin d'air","withoutTp":false,"createdAt":"2026-10-03T19:47:32Z"},
+{"id":"r310","teacherId":"t6","className":"2STE2","date":"2026-10-07","slotId":"matin","roomId":"meca","topic":"Ondes mécaniques progressives périodiques","withoutTp":false,"createdAt":"2026-10-03T15:39:45Z"},
+{"id":"r218","teacherId":"t2","className":"2SMA3","date":"2026-10-07","slotId":"matin","roomId":"opti","topic":"Onde lumineuse","withoutTp":false,"createdAt":"2026-09-21T12:14:56Z"},
+{"id":"r292","teacherId":"t13","className":"1SM2","date":"2026-10-07","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-10-03T13:07:35Z"},
+{"id":"r264","teacherId":"t12","className":"1SM3","date":"2026-10-08","slotId":"apres-midi","roomId":"chim1","topic":"","withoutTp":false,"createdAt":"2026-09-21T17:42:53Z"},
+{"id":"r322","teacherId":"t9","className":"1SC EXP","date":"2026-10-08","slotId":"apres-midi","roomId":"chim2","topic":"Espèces chimiques","withoutTp":false,"createdAt":"2026-10-03T19:49:24Z"},
+{"id":"r305","teacherId":"t7","className":"2STM1","date":"2026-10-08","slotId":"apres-midi","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-10-03T13:23:37Z"},
+{"id":"r294","teacherId":"t13","className":"TCS9","date":"2026-10-08","slotId":"matin","roomId":"chim2","topic":"","withoutTp":true,"createdAt":"2026-10-03T13:08:34Z"},
+{"id":"r274","teacherId":"t6","className":"1STM","date":"2026-10-08","slotId":"matin","roomId":"meca","topic":"Rotation","withoutTp":false,"createdAt":"2026-10-01T21:27:24Z"},
+{"id":"r281","teacherId":"t1","className":"2SMA1","date":"2026-10-08","slotId":"matin","roomId":"opti","topic":"Diffraction de la lumière","withoutTp":false,"createdAt":"2026-10-02T06:44:25Z"},
+{"id":"r298","teacherId":"t10","className":"1SM7","date":"2026-10-08","slotId":"matin","roomId":"tpc","topic":"Table à coussin d air","withoutTp":false,"createdAt":"2026-10-03T13:15:30Z"},
+{"id":"r330","teacherId":"t4","className":"2SMB1","date":"2026-10-09","slotId":"matin","roomId":"chim1","topic":"transformations dans les deux sens","withoutTp":false,"createdAt":"2026-10-04T10:55:55Z"},
+{"id":"r235","teacherId":"t8","className":"1STE2","date":"2026-10-09","slotId":"matin","roomId":"chim2","topic":"Loi de Boyle -Mariotte","withoutTp":false,"createdAt":"2026-09-21T12:40:06Z"},
+{"id":"r306","teacherId":"t7","className":"1STE3","date":"2026-10-09","slotId":"matin","roomId":"elec","topic":"","withoutTp":true,"createdAt":"2026-10-03T13:25:35Z"},
+{"id":"r300","teacherId":"t10","className":"1SM7","date":"2026-10-09","slotId":"matin","roomId":"meca","topic":"Table à coussin d air","withoutTp":false,"createdAt":"2026-10-03T13:16:22Z"},
+{"id":"r219","teacherId":"t2","className":"2SMA3","date":"2026-10-09","slotId":"matin","roomId":"opti","topic":"Onde lumineuse","withoutTp":false,"createdAt":"2026-09-21T12:15:13Z"},
+{"id":"r295","teacherId":"t13","className":"1SM1","date":"2026-10-09","slotId":"matin","roomId":"tpc","topic":"Mvt e rotation","withoutTp":false,"createdAt":"2026-10-03T13:10:59Z"},
+{"id":"r147","teacherId":"t3","className":"2SMA6","date":"2026-10-10","slotId":"matin","roomId":"chim1","topic":"Suivi d'une transformation chimique","withoutTp":false,"createdAt":"2026-09-17T06:39:38Z"},
+{"id":"r323","teacherId":"t9","className":"1SC EXP","date":"2026-10-10","slotId":"matin","roomId":"chim2","topic":"Espèces chimiques","withoutTp":false,"createdAt":"2026-10-03T19:50:26Z"},
+{"id":"r290","teacherId":"t5","className":"TCS5","date":"2026-10-12","slotId":"apres-midi","roomId":"chim1","topic":"Les espèces chimiques","withoutTp":false,"createdAt":"2026-10-03T13:06:54Z"},
+{"id":"r284","teacherId":"t8","className":"TCS1","date":"2026-10-12","slotId":"apres-midi","roomId":"chim2","topic":"Extraction -séparation des especes chimiques","withoutTp":false,"createdAt":"2026-10-02T14:35:24Z"},
+{"id":"r248","teacherId":"t11","className":"1SM5","date":"2026-10-12","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-09-21T14:17:04Z"},
+{"id":"r316","teacherId":"t11","className":"1SM5","date":"2026-10-12","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-10-03T17:20:26Z"},
+{"id":"r278","teacherId":"t3","className":"2SMA5","date":"2026-10-12","slotId":"matin","roomId":"chim1","topic":"Suivi d'une transformation chimique","withoutTp":false,"createdAt":"2026-10-02T05:24:16Z"},
+{"id":"r282","teacherId":"t1","className":"2SMA1","date":"2026-10-12","slotId":"matin","roomId":"chim2","topic":"Transformation chimique á deux sens","withoutTp":false,"createdAt":"2026-10-02T06:46:54Z"},
+{"id":"r309","teacherId":"t12","className":"1SM3","date":"2026-10-12","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-10-03T13:54:39Z"},
+{"id":"r317","teacherId":"t11","className":"1SM5","date":"2026-10-12","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-10-03T17:22:36Z"},
+{"id":"r249","teacherId":"t11","className":"TCS8","date":"2026-10-13","slotId":"apres-midi","roomId":"chim1","topic":"TP : Extraction et synthèse","withoutTp":false,"createdAt":"2026-09-21T14:17:27Z"},
+{"id":"r319","teacherId":"t10","className":"1SM7","date":"2026-10-13","slotId":"apres-midi","roomId":"meca","topic":"Table à coussin d air","withoutTp":false,"createdAt":"2026-10-03T18:54:03Z"},
+{"id":"r302","teacherId":"t10","className":"1SM7","date":"2026-10-13","slotId":"apres-midi","roomId":"tpc","topic":"Table à coussin d air","withoutTp":false,"createdAt":"2026-10-03T13:17:17Z"},
+{"id":"r293","teacherId":"t5","className":"TCS6","date":"2026-10-13","slotId":"matin","roomId":"chim1","topic":"Les espèces chimiques","withoutTp":false,"createdAt":"2026-10-03T13:07:50Z"},
+{"id":"r288","teacherId":"t8","className":"1STE1","date":"2026-10-13","slotId":"matin","roomId":"chim2","topic":"Loi de Boyle Mariotte","withoutTp":false,"createdAt":"2026-10-02T14:39:35Z"},
+{"id":"r162","teacherId":"t7","className":"2STE3","date":"2026-10-13","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-09-17T18:10:38Z"},
+{"id":"r307","teacherId":"t12","className":"1SM3","date":"2026-10-13","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-10-03T13:44:29Z"},
+{"id":"r275","teacherId":"t6","className":"2STE1","date":"2026-10-13","slotId":"matin","roomId":"opti","topic":"ondes lumineuses","withoutTp":false,"createdAt":"2026-10-01T21:27:56Z"},
+{"id":"r324","teacherId":"t9","className":"1SC EXP","date":"2026-10-14","slotId":"matin","roomId":"chim1","topic":"Loi de Boylmariot","withoutTp":false,"createdAt":"2026-10-03T19:52:19Z"},
+{"id":"r250","teacherId":"t11","className":"1SM6","date":"2026-10-14","slotId":"matin","roomId":"chim2","topic":"Pas de TP","withoutTp":false,"createdAt":"2026-09-21T14:17:57Z"},
+{"id":"r311","teacherId":"t2","className":"2SMA3","date":"2026-10-14","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-10-03T15:45:16Z"},
+{"id":"r312","teacherId":"t6","className":"2STE2","date":"2026-10-14","slotId":"matin","roomId":"opti","topic":"Diffraction d'une onde lumineuse","withoutTp":false,"createdAt":"2026-10-03T15:45:41Z"},
+{"id":"r296","teacherId":"t13","className":"1SM2","date":"2026-10-14","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-10-03T13:14:14Z"},
+{"id":"r308","teacherId":"t12","className":"1SM4","date":"2026-10-15","slotId":"apres-midi","roomId":"chim1","topic":"Loi de boyle mariote","withoutTp":false,"createdAt":"2026-10-03T13:47:10Z"},
+{"id":"r325","teacherId":"t9","className":"1SC EXP","date":"2026-10-15","slotId":"apres-midi","roomId":"chim2","topic":"Extraction separation des espèces chimiques","withoutTp":false,"createdAt":"2026-10-03T19:54:18Z"},
+{"id":"r320","teacherId":"t7","className":"2STM1","date":"2026-10-15","slotId":"apres-midi","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-10-03T19:30:17Z"},
+{"id":"r303","teacherId":"t10","className":"TCS2","date":"2026-10-15","slotId":"matin","roomId":"chim1","topic":"Identification des espèces chimiques","withoutTp":false,"createdAt":"2026-10-03T13:17:57Z"},
+{"id":"r283","teacherId":"t1","className":"2SMA1","date":"2026-10-15","slotId":"matin","roomId":"chim2","topic":"Transformation chimique á deux  sens","withoutTp":false,"createdAt":"2026-10-02T06:48:21Z"},
+{"id":"r299","teacherId":"t13","className":"TCS9","date":"2026-10-15","slotId":"matin","roomId":"elec","topic":"","withoutTp":true,"createdAt":"2026-10-03T13:15:33Z"},
+{"id":"r277","teacherId":"t6","className":"1STM","date":"2026-10-15","slotId":"matin","roomId":"tpc","topic":"Travail","withoutTp":false,"createdAt":"2026-10-01T21:30:06Z"},
+{"id":"r304","teacherId":"t10","className":"1SM7","date":"2026-10-16","slotId":"apres-midi","roomId":"tpc","topic":"Table à coussin d air","withoutTp":false,"createdAt":"2026-10-03T13:18:31Z"},
+{"id":"r318","teacherId":"t10","className":"1SM7","date":"2026-10-16","slotId":"matin","roomId":"chim1","topic":"Espèce chimique","withoutTp":false,"createdAt":"2026-10-03T18:52:58Z"},
+{"id":"r314","teacherId":"t7","className":"1STE3","date":"2026-10-16","slotId":"matin","roomId":"elec","topic":"","withoutTp":true,"createdAt":"2026-10-03T16:12:45Z"},
+{"id":"r301","teacherId":"t13","className":"1SM1","date":"2026-10-16","slotId":"matin","roomId":"meca","topic":"Mvt de rotation","withoutTp":false,"createdAt":"2026-10-03T13:16:30Z"},
+{"id":"r221","teacherId":"t2","className":"2SMA3","date":"2026-10-16","slotId":"matin","roomId":"opti","topic":"","withoutTp":false,"createdAt":"2026-09-21T12:15:39Z"},
+{"id":"r287","teacherId":"t8","className":"1STE2","date":"2026-10-16","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-10-02T14:38:17Z"},
+{"id":"r279","teacherId":"t3","className":"2SMA5","date":"2026-10-17","slotId":"matin","roomId":"chim1","topic":"","withoutTp":true,"createdAt":"2026-10-02T05:25:49Z"},
+{"id":"r326","teacherId":"t9","className":"1SC EXP","date":"2026-10-17","slotId":"matin","roomId":"chim2","topic":"Extraction separation des espèces chimiques","withoutTp":false,"createdAt":"2026-10-03T19:55:15Z"},
+{"id":"r332","teacherId":"t5","className":"TCS5","date":"2026-10-26","slotId":"apres-midi","roomId":"chim1","topic":"Extraction des espèces chimique + CCM","withoutTp":false,"createdAt":"2026-10-21T21:32:40Z","file":{"name":"Fiche_TP-Extraction et identification des espèces chimiques.pdf","size":210386,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=332"}},
+{"id":"r355","teacherId":"t8","className":"1STE1","date":"2026-10-26","slotId":"apres-midi","roomId":"chim2","topic":"Extraction et séparation des espèces chimiques","withoutTp":false,"createdAt":"2026-10-25T15:38:04Z"},
+{"id":"r350","teacherId":"t1","className":"2SMA1","date":"2026-10-26","slotId":"matin","roomId":"cours","topic":"NUCLÉAIRE","withoutTp":false,"createdAt":"2026-10-25T15:29:16Z"},
+{"id":"r354","teacherId":"t3","className":"2SMA5","date":"2026-10-26","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-10-25T15:36:27Z"},
+{"id":"r380","teacherId":"t4","className":"2SMB1","date":"2026-10-26","slotId":"matin","roomId":"elec","topic":"","withoutTp":true,"createdAt":"2026-10-26T19:35:34Z"},
+{"id":"r371","teacherId":"t3","className":"2SMA5","date":"2026-10-26","slotId":"matin","roomId":"opti","topic":"","withoutTp":true,"createdAt":"2026-10-26T07:40:30Z"},
+{"id":"r345","teacherId":"t11","className":"1SM5","date":"2026-10-26","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-10-24T15:08:40Z","file":{"name":"TP- Energie cinétique Fiche TP-Cours (Mouatarif).pdf","size":319597,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=345"}},
+{"id":"r372","teacherId":"t10","className":"1SM7","date":"2026-10-27","slotId":"apres-midi","roomId":"opti","topic":"TP","withoutTp":false,"createdAt":"2026-10-26T11:38:59Z"},
+{"id":"r346","teacherId":"t11","className":"TCS8","date":"2026-10-27","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-10-24T15:09:17Z"},
+{"id":"r333","teacherId":"t5","className":"TCS6","date":"2026-10-27","slotId":"matin","roomId":"chim1","topic":"Extraction des espèces chimique + CCM","withoutTp":false,"createdAt":"2026-10-21T21:33:06Z","file":{"name":"Fiche_TP-Extraction et identification des espèces chimiques.pdf","size":210386,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=333"}},
+{"id":"r381","teacherId":"t4","className":"2SMB1","date":"2026-10-27","slotId":"matin","roomId":"elec","topic":"","withoutTp":true,"createdAt":"2026-10-26T19:36:10Z"},
+{"id":"r358","teacherId":"t8","className":"1STE1","date":"2026-10-27","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-10-25T15:40:14Z"},
+{"id":"r336","teacherId":"t13","className":"1SM1","date":"2026-10-28","slotId":"matin","roomId":"meca","topic":"Mvt rectiligne","withoutTp":false,"createdAt":"2026-10-23T17:33:03Z"},
+{"id":"r347","teacherId":"t11","className":"1SM5","date":"2026-10-28","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-10-24T15:09:46Z"},
+{"id":"r368","teacherId":"t9","className":"TCS4","date":"2026-10-29","slotId":"apres-midi","roomId":"chim2","topic":"Extraction, Séparation et identification des  espèces chimiques","withoutTp":false,"createdAt":"2026-10-25T20:45:03Z","file":{"name":"Fiche_TP-Extraction et identification des espèces chimiques.pdf","size":173464,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=368"}},
+{"id":"r351","teacherId":"t1","className":"2SMA1","date":"2026-10-29","slotId":"matin","roomId":"cours","topic":"Nucléaire","withoutTp":false,"createdAt":"2026-10-25T15:29:53Z"},
+{"id":"r373","teacherId":"t10","className":"TCS2","date":"2026-10-29","slotId":"matin","roomId":"chim1","topic":"Extraction","withoutTp":false,"createdAt":"2026-10-26T11:40:01Z"},
+{"id":"r348","teacherId":"t6","className":"1STM","date":"2026-10-29","slotId":"matin","roomId":"chim2","topic":"Les solutions électrolytiques et les concentrations","withoutTp":false,"createdAt":"2026-10-25T11:29:10Z","file":{"name":"Fiche TP-Cours-Les solutions électrolytiques et les concentrations.pdf","size":259202,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=348"}},
+{"id":"r337","teacherId":"t13","className":"TCS9","date":"2026-10-29","slotId":"matin","roomId":"meca","topic":"Mvt rectiligne","withoutTp":false,"createdAt":"2026-10-23T17:35:31Z"},
+{"id":"r382","teacherId":"t4","className":"2SMB1","date":"2026-10-30","slotId":"matin","roomId":"elec","topic":"","withoutTp":true,"createdAt":"2026-10-26T19:36:32Z"},
+{"id":"r338","teacherId":"t13","className":"1SM2","date":"2026-10-30","slotId":"matin","roomId":"meca","topic":"Mvt rectiligne - Travail","withoutTp":false,"createdAt":"2026-10-23T17:38:34Z"},
+{"id":"r374","teacherId":"t10","className":"1SM8","date":"2026-10-30","slotId":"matin","roomId":"opti","topic":"Tp","withoutTp":false,"createdAt":"2026-10-26T11:40:44Z"},
+{"id":"r359","teacherId":"t8","className":"1STE2","date":"2026-10-30","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-10-25T15:40:49Z"},
+{"id":"r334","teacherId":"t5","className":"TCS5","date":"2026-11-02","slotId":"apres-midi","roomId":"meca","topic":"Le mouvement","withoutTp":false,"createdAt":"2026-10-21T21:34:21Z","file":{"name":"Fiche TP_le mouvement.pdf","size":206518,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=334"}},
+{"id":"r363","teacherId":"t8","className":"TCS1","date":"2026-11-02","slotId":"apres-midi","roomId":"opti","topic":"Mouvement rectiligne uniforme","withoutTp":false,"createdAt":"2026-10-25T15:42:35Z","file":{"name":"Fiche TP_le mouvement (1).pdf","size":196524,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=363"}},
+{"id":"r343","teacherId":"t11","className":"1SM5","date":"2026-11-02","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-10-24T15:06:32Z"},
+{"id":"r356","teacherId":"t3","className":"2SMA5","date":"2026-11-02","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-10-25T15:38:23Z"},
+{"id":"r385","teacherId":"t12","className":"TCS7","date":"2026-11-02","slotId":"matin","roomId":"chim1","topic":"Tp extraction - hydrodustilation- chromatographie","withoutTp":false,"createdAt":"2026-10-30T09:09:02Z"},
+{"id":"r383","teacherId":"t11","className":"1SM5","date":"2026-11-02","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-10-29T12:02:24Z","file":{"name":"TP- Energie cinétique Fiche TP-Cours (Mouatarif).pdf","size":319597,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=383"}},
+{"id":"r414","teacherId":"t9","className":"TCS3","date":"2026-11-02","slotId":"matin","roomId":"tpc","topic":"TP : Principe d'inertie","withoutTp":false,"createdAt":"2026-11-08T19:41:33Z"},
+{"id":"r341","teacherId":"t11","className":"TCS8","date":"2026-11-03","slotId":"apres-midi","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-10-24T15:03:26Z"},
+{"id":"r342","teacherId":"t11","className":"TCS8","date":"2026-11-03","slotId":"apres-midi","roomId":"chim1","topic":"","withoutTp":true,"createdAt":"2026-10-24T15:05:17Z","file":{"name":"Fiche_TP 2-Extraction et identification des espèces chimiques.pdf","size":163551,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=342"}},
+{"id":"r375","teacherId":"t10","className":"1SM7","date":"2026-11-03","slotId":"apres-midi","roomId":"tpc","topic":"Tp","withoutTp":false,"createdAt":"2026-10-26T11:41:23Z"},
+{"id":"r335","teacherId":"t5","className":"TCS6","date":"2026-11-03","slotId":"matin","roomId":"meca","topic":"Le mouvement","withoutTp":false,"createdAt":"2026-10-21T21:34:47Z","file":{"name":"Fiche TP_le mouvement.pdf","size":206518,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=335"}},
+{"id":"r390","teacherId":"t12","className":"1SM3","date":"2026-11-03","slotId":"matin","roomId":"opti","topic":"","withoutTp":true,"createdAt":"2026-11-01T20:26:24Z"},
+{"id":"r344","teacherId":"t11","className":"1SM6","date":"2026-11-04","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-10-24T15:07:12Z"},
+{"id":"r339","teacherId":"t13","className":"1SM1","date":"2026-11-04","slotId":"matin","roomId":"chim2","topic":"Concentration et les solutions électrolytiques","withoutTp":false,"createdAt":"2026-10-23T17:39:40Z","file":{"name":"Fiche TP_solutions electrolytiques.pdf","size":221473,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=339"}},
+{"id":"r384","teacherId":"t11","className":"1SM6","date":"2026-11-04","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-10-29T12:03:28Z","file":{"name":"TP- Energie cinétique Fiche TP-Cours (Mouatarif).pdf","size":319597,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=384"}},
+{"id":"r395","teacherId":"t9","className":"1SC EXP","date":"2026-11-04","slotId":"matin","roomId":"tpc","topic":"Théorème de l'énergie cinétique","withoutTp":false,"createdAt":"2026-11-02T21:53:17Z","file":{"name":"Fiche de préparation du TP cours Physique.pdf","size":104679,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=395"}},
+{"id":"r389","teacherId":"t12","className":"1SM3","date":"2026-11-05","slotId":"apres-midi","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-11-01T20:25:21Z"},
+{"id":"r399","teacherId":"t12","className":"1SM4","date":"2026-11-05","slotId":"apres-midi","roomId":"chim1","topic":"Solution électrolytique","withoutTp":false,"createdAt":"2026-11-04T21:48:14Z","file":{"name":"Fiche_TP 2 Solutions électrolytiques.pdf","size":212058,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=399"}},
+{"id":"r369","teacherId":"t9","className":"TCS4","date":"2026-11-05","slotId":"apres-midi","roomId":"meca","topic":"Vecteur vitesse : Table à coussin d’air","withoutTp":false,"createdAt":"2026-10-25T21:18:23Z","file":{"name":"Fiche de préparation du TP cours Physique.pdf","size":131231,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=369"}},
+{"id":"r349","teacherId":"t6","className":"1STM","date":"2026-11-05","slotId":"matin","roomId":"chim1","topic":"Les solutions électrolytiques et les concentrations","withoutTp":false,"createdAt":"2026-10-25T11:30:18Z","file":{"name":"Fiche TP-Cours-Les solutions électrolytiques et les concentrations.pdf","size":259202,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=349"}},
+{"id":"r340","teacherId":"t13","className":"TCS9","date":"2026-11-05","slotId":"matin","roomId":"chim2","topic":"Extraction et identification","withoutTp":false,"createdAt":"2026-10-23T17:41:18Z","file":{"name":"Fiche_TP 2-Extraction et identification des espèces chimiques.pdf","size":240163,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=340"}},
+{"id":"r376","teacherId":"t10","className":"TCS2","date":"2026-11-05","slotId":"matin","roomId":"tpc","topic":"Tp","withoutTp":false,"createdAt":"2026-10-26T11:42:27Z"},
+{"id":"r357","teacherId":"t3","className":"2SMA6","date":"2026-11-07","slotId":"matin","roomId":"elec","topic":"Dipole RC","withoutTp":false,"createdAt":"2026-10-25T15:38:41Z","file":{"name":"TP Cours N°4 RC.pdf","size":564093,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=357"}},
+{"id":"r370","teacherId":"t9","className":"TCS3","date":"2026-11-07","slotId":"matin","roomId":"meca","topic":"Vecteur vitesse : Table à coussin d’air","withoutTp":false,"createdAt":"2026-10-25T21:20:13Z","file":{"name":"Fiche de préparation du TP cours Physique.pdf","size":131231,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=370"}},
+{"id":"r408","teacherId":"t5","className":"TCS5","date":"2026-11-09","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-08T19:36:50Z"},
+{"id":"r397","teacherId":"t11","className":"1SM5","date":"2026-11-09","slotId":"matin","roomId":"chim1","topic":"","withoutTp":true,"createdAt":"2026-11-03T13:31:18Z"},
+{"id":"r360","teacherId":"t3","className":"2SMA5","date":"2026-11-09","slotId":"matin","roomId":"elec","topic":"Dipole RC","withoutTp":false,"createdAt":"2026-10-25T15:41:18Z","file":{"name":"TP Cours N°4 RC.pdf","size":564093,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=360"}},
+{"id":"r391","teacherId":"t12","className":"TCS7","date":"2026-11-09","slotId":"matin","roomId":"meca","topic":"EX . ETUDE DU MVT RECTILIGNE","withoutTp":false,"createdAt":"2026-11-01T20:30:31Z","file":{"name":"Fiche TP 1_le mouvement.pdf","size":182508,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=391"}},
+{"id":"r396","teacherId":"t11","className":"TCS8","date":"2026-11-10","slotId":"apres-midi","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-11-03T13:30:36Z"},
+{"id":"r416","teacherId":"t10","className":"1SM7","date":"2026-11-10","slotId":"apres-midi","roomId":"tpc","topic":"Tp cours","withoutTp":false,"createdAt":"2026-11-08T23:46:30Z"},
+{"id":"r392","teacherId":"t12","className":"1SM3","date":"2026-11-10","slotId":"matin","roomId":"chim1","topic":"Les solutions électrolytiques - dissolution d'un gaz dans l'eau","withoutTp":false,"createdAt":"2026-11-01T20:52:28Z","file":{"name":"Fiche_TP 2 Solutions électrolytiques.pdf","size":212058,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=392"}},
+{"id":"r422","teacherId":"t4","className":"2SMB1","date":"2026-11-10","slotId":"matin","roomId":"chim2","topic":"REACTIONS ACIDE ASE","withoutTp":false,"createdAt":"2026-11-09T10:56:37Z","file":{"name":"TP N°4 Dosage - Régressi.pdf","size":390091,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=422"}},
+{"id":"r425","teacherId":"t8","className":"1STE1","date":"2026-11-10","slotId":"matin","roomId":"meca","topic":"TEC","withoutTp":false,"createdAt":"2026-11-09T11:14:56Z"},
+{"id":"r409","teacherId":"t5","className":"TCS5","date":"2026-11-10","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-08T19:37:20Z"},
+{"id":"r398","teacherId":"t11","className":"1SM6","date":"2026-11-11","slotId":"matin","roomId":"chim1","topic":"","withoutTp":true,"createdAt":"2026-11-03T13:31:41Z"},
+{"id":"r405","teacherId":"t9","className":"1SC EXP","date":"2026-11-11","slotId":"matin","roomId":"chim2","topic":"TP : Solutions électrolytiques et concentrations","withoutTp":false,"createdAt":"2026-11-08T19:31:40Z","file":{"name":"Fiche TP-Cours-Les solutions électrolytiques et les concentrations.pdf","size":1145534,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=405"}},
+{"id":"r386","teacherId":"t2","className":"2SMA3","date":"2026-11-11","slotId":"matin","roomId":"elec","topic":"Dipole RC","withoutTp":false,"createdAt":"2026-11-01T18:38:52Z"},
+{"id":"r400","teacherId":"t13","className":"1SM2","date":"2026-11-11","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-06T09:26:03Z"},
+{"id":"r393","teacherId":"t12","className":"1SM4","date":"2026-11-12","slotId":"apres-midi","roomId":"chim1","topic":"Exp. Solutions électrolytiques","withoutTp":false,"createdAt":"2026-11-01T20:55:06Z","file":{"name":"Fiche_TP 2 Solutions électrolytiques.pdf","size":212058,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=393"}},
+{"id":"r406","teacherId":"t9","className":"TCS4","date":"2026-11-12","slotId":"apres-midi","roomId":"chim2","topic":"TP : Synthèse d'une espèce chimique","withoutTp":false,"createdAt":"2026-11-08T19:33:28Z"},
+{"id":"r417","teacherId":"t10","className":"TCS2","date":"2026-11-12","slotId":"matin","roomId":"chim1","topic":"Extraction","withoutTp":false,"createdAt":"2026-11-08T23:47:12Z"},
+{"id":"r401","teacherId":"t13","className":"TCS9","date":"2026-11-12","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-06T09:27:23Z"},
+{"id":"r423","teacherId":"t4","className":"2SMB1","date":"2026-11-13","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-11-09T10:57:26Z"},
+{"id":"r424","teacherId":"t4","className":"2SMB1","date":"2026-11-13","slotId":"matin","roomId":"chim1","topic":"REACTION ACIDE BASE","withoutTp":false,"createdAt":"2026-11-09T10:59:46Z","file":{"name":"TP N°4 Dosage - Régressi.pdf","size":390091,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=424"}},
+{"id":"r402","teacherId":"t13","className":"1SM1","date":"2026-11-13","slotId":"matin","roomId":"chim2","topic":"Solutions électrolytiques","withoutTp":false,"createdAt":"2026-11-06T09:33:54Z","file":{"name":"Fiche TP_solutions electrolytiques.pdf","size":221473,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=402"}},
+{"id":"r387","teacherId":"t2","className":"2SMA3","date":"2026-11-13","slotId":"matin","roomId":"elec","topic":"Dipôle RC","withoutTp":false,"createdAt":"2026-11-01T18:39:52Z"},
+{"id":"r418","teacherId":"t10","className":"1SM8","date":"2026-11-13","slotId":"matin","roomId":"tpc","topic":"Tp cours","withoutTp":false,"createdAt":"2026-11-08T23:47:59Z"},
+{"id":"r361","teacherId":"t3","className":"2SMA6","date":"2026-11-14","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-10-25T15:41:50Z"},
+{"id":"r407","teacherId":"t9","className":"TCS3","date":"2026-11-14","slotId":"matin","roomId":"chim2","topic":"TP : Synthèse d'une espèce chimique","withoutTp":false,"createdAt":"2026-11-08T19:34:42Z"},
+{"id":"r411","teacherId":"t5","className":"TCS5","date":"2026-11-16","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-08T19:38:32Z"},
+{"id":"r362","teacherId":"t3","className":"2SMA5","date":"2026-11-16","slotId":"matin","roomId":"cours","topic":"","withoutTp":false,"createdAt":"2026-10-25T15:42:23Z"},
+{"id":"r394","teacherId":"t12","className":"TCS7","date":"2026-11-16","slotId":"matin","roomId":"chim1","topic":"synthèse de savon","withoutTp":false,"createdAt":"2026-11-01T20:56:15Z"},
+{"id":"r426","teacherId":"t1","className":"2SMA1","date":"2026-11-16","slotId":"matin","roomId":"elec","topic":"Dipole RC","withoutTp":false,"createdAt":"2026-11-09T12:53:19Z"},
+{"id":"r432","teacherId":"t12","className":"TCS7","date":"2026-11-16","slotId":"matin","roomId":"meca","topic":"Mouvement","withoutTp":false,"createdAt":"2026-11-14T11:00:58Z"},
+{"id":"r377","teacherId":"t10","className":"1SM7","date":"2026-11-17","slotId":"apres-midi","roomId":"chim1","topic":"Tp","withoutTp":false,"createdAt":"2026-10-26T11:43:20Z"},
+{"id":"r419","teacherId":"t10","className":"1SM7","date":"2026-11-17","slotId":"apres-midi","roomId":"tpc","topic":"Tp cours","withoutTp":false,"createdAt":"2026-11-08T23:49:32Z"},
+{"id":"r430","teacherId":"t8","className":"1STE1","date":"2026-11-17","slotId":"matin","roomId":"chim1","topic":"Solutions électrolytiques","withoutTp":false,"createdAt":"2026-11-14T10:09:49Z"},
+{"id":"r428","teacherId":"t4","className":"2SMB1","date":"2026-11-17","slotId":"matin","roomId":"chim2","topic":"dosage acidobasique","withoutTp":false,"createdAt":"2026-11-11T10:51:15Z","file":{"name":"TP N°4 Dosage - Régressi.pdf","size":390091,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=428"}},
+{"id":"r433","teacherId":"t4","className":"2SMB1","date":"2026-11-17","slotId":"matin","roomId":"elec","topic":"dipole RC","withoutTp":false,"createdAt":"2026-11-15T20:21:18Z","file":{"name":"TP Cours N°4 RC.pdf","size":498216,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=433"}},
+{"id":"r412","teacherId":"t5","className":"TCS6","date":"2026-11-17","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-08T19:39:04Z"},
+{"id":"r431","teacherId":"t12","className":"1SM3","date":"2026-11-19","slotId":"apres-midi","roomId":"chim2","topic":"","withoutTp":true,"createdAt":"2026-11-14T10:40:55Z"},
+{"id":"r413","teacherId":"t9","className":"TCS4","date":"2026-11-19","slotId":"apres-midi","roomId":"meca","topic":"TP : principe d'inertie","withoutTp":false,"createdAt":"2026-11-08T19:40:10Z"},
+{"id":"r410","teacherId":"t9","className":"TCS4","date":"2026-11-19","slotId":"apres-midi","roomId":"tpc","topic":"Énergie potentielle - Énergie mécanique","withoutTp":false,"createdAt":"2026-11-08T19:38:05Z"},
+{"id":"r378","teacherId":"t10","className":"TCS2","date":"2026-11-19","slotId":"matin","roomId":"chim1","topic":"Tp","withoutTp":false,"createdAt":"2026-10-26T11:43:57Z"},
+{"id":"r420","teacherId":"t10","className":"TCS2","date":"2026-11-19","slotId":"matin","roomId":"chim2","topic":"Extraction","withoutTp":false,"createdAt":"2026-11-08T23:51:43Z"},
+{"id":"r427","teacherId":"t1","className":"2SMA1","date":"2026-11-19","slotId":"matin","roomId":"elec","topic":"Dipole RC","withoutTp":false,"createdAt":"2026-11-09T12:55:43Z"},
+{"id":"r403","teacherId":"t13","className":"TCS9","date":"2026-11-19","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-06T09:35:08Z"},
+{"id":"r379","teacherId":"t10","className":"1SM8","date":"2026-11-20","slotId":"matin","roomId":"chim1","topic":"Tp","withoutTp":false,"createdAt":"2026-10-26T11:44:24Z"},
+{"id":"r429","teacherId":"t4","className":"2SMB1","date":"2026-11-20","slotId":"matin","roomId":"chim2","topic":"dosage acidobasique","withoutTp":false,"createdAt":"2026-11-11T10:52:37Z","file":{"name":"TP N°4 Dosage - Régressi.pdf","size":390091,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=429"}},
+{"id":"r388","teacherId":"t2","className":"2SMA3","date":"2026-11-20","slotId":"matin","roomId":"elec","topic":"Dipôle RL","withoutTp":false,"createdAt":"2026-11-01T18:40:41Z"},
+{"id":"r434","teacherId":"t4","className":"2SMB1","date":"2026-11-20","slotId":"matin","roomId":"elec","topic":"dipole RC","withoutTp":false,"createdAt":"2026-11-15T20:22:37Z","file":{"name":"TP Cours N°4 RC.pdf","size":498216,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=434"}},
+{"id":"r404","teacherId":"t13","className":"1SM1","date":"2026-11-20","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-06T09:36:30Z"},
+{"id":"r364","teacherId":"t3","className":"2SMA6","date":"2026-11-21","slotId":"matin","roomId":"elec","topic":"Dipole RL","withoutTp":false,"createdAt":"2026-10-25T16:27:08Z","file":{"name":"TP Cours N°6 RLC libre.pdf","size":529269,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=364"}},
+{"id":"r415","teacherId":"t9","className":"TCS3","date":"2026-11-21","slotId":"matin","roomId":"meca","topic":"Sans TP","withoutTp":false,"createdAt":"2026-11-08T19:53:53Z"},
+{"id":"r436","teacherId":"t5","className":"TCS5","date":"2026-11-23","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-17T00:09:57Z"},
+{"id":"r450","teacherId":"t12","className":"1SM3","date":"2026-11-23","slotId":"matin","roomId":"chim1","topic":"synthèse chimique","withoutTp":false,"createdAt":"2026-11-20T15:56:31Z"},
+{"id":"r365","teacherId":"t3","className":"2SMA5","date":"2026-11-23","slotId":"matin","roomId":"elec","topic":"Dipole RL","withoutTp":false,"createdAt":"2026-10-25T16:27:50Z","file":{"name":"TP Cours N°6 RLC libre.pdf","size":529269,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=365"}},
+{"id":"r452","teacherId":"t1","className":"2SMA1","date":"2026-11-23","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-11-22T14:33:44Z"},
+{"id":"r435","teacherId":"t5","className":"2SP","date":"2026-11-23","slotId":"matin","roomId":"tpc","topic":"Dipôle RC","withoutTp":false,"createdAt":"2026-11-17T00:09:33Z"},
+{"id":"r457","teacherId":"t12","className":"1SM3","date":"2026-11-24","slotId":"matin","roomId":"chim1","topic":"","withoutTp":true,"createdAt":"2026-11-24T06:59:22Z"},
+{"id":"r437","teacherId":"t5","className":"TCS6","date":"2026-11-24","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-17T00:10:19Z"},
+{"id":"r460","teacherId":"t2","className":"2SMA3","date":"2026-11-25","slotId":"matin","roomId":"chim2","topic":"Dosage acido basique","withoutTp":false,"createdAt":"2026-11-24T17:48:43Z"},
+{"id":"r442","teacherId":"t13","className":"1SM2","date":"2026-11-25","slotId":"matin","roomId":"meca","topic":"table et autoporteurs","withoutTp":false,"createdAt":"2026-11-20T08:38:37Z"},
+{"id":"r438","teacherId":"t5","className":"2SP","date":"2026-11-25","slotId":"matin","roomId":"tpc","topic":"dipôle RC","withoutTp":false,"createdAt":"2026-11-17T00:11:17Z"},
+{"id":"r421","teacherId":"t10","className":"TCS2","date":"2026-11-26","slotId":"matin","roomId":"chim1","topic":"Tp","withoutTp":false,"createdAt":"2026-11-08T23:52:49Z"},
+{"id":"r443","teacherId":"t13","className":"TCS9","date":"2026-11-26","slotId":"matin","roomId":"chim2","topic":"synthèse d'espèces chimiques","withoutTp":false,"createdAt":"2026-11-20T08:41:02Z","file":{"name":"Fiche_TP 3-Synthèse des espèces chimiques.pdf","size":244194,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=443"}},
+{"id":"r453","teacherId":"t1","className":"2SMA2","date":"2026-11-26","slotId":"matin","roomId":"elec","topic":"Dipole RL","withoutTp":false,"createdAt":"2026-11-22T14:33:52Z"},
+{"id":"r464","teacherId":"t5","className":"2SP","date":"2026-11-26","slotId":"matin","roomId":"tpc","topic":"Dipôle RC","withoutTp":false,"createdAt":"2026-11-24T23:19:40Z"},
+{"id":"r461","teacherId":"t2","className":"2SMA4","date":"2026-11-27","slotId":"matin","roomId":"chim2","topic":"Dosage acido basique","withoutTp":false,"createdAt":"2026-11-24T17:49:33Z"},
+{"id":"r445","teacherId":"t13","className":"1SM1","date":"2026-11-27","slotId":"matin","roomId":"meca","topic":"Table et autoporteurs","withoutTp":false,"createdAt":"2026-11-20T08:46:16Z"},
+{"id":"r458","teacherId":"t8","className":"1STE2","date":"2026-11-27","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-24T07:00:28Z"},
+{"id":"r366","teacherId":"t3","className":"2SMA6","date":"2026-11-28","slotId":"matin","roomId":"elec","topic":"RLC libre","withoutTp":false,"createdAt":"2026-10-25T16:29:11Z"},
+{"id":"r467","teacherId":"t8","className":"TCS1","date":"2026-11-30","slotId":"apres-midi","roomId":"elec","topic":"Déviation magnétique","withoutTp":false,"createdAt":"2026-11-28T20:13:06Z"},
+{"id":"r440","teacherId":"t5","className":"TCS5","date":"2026-11-30","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-17T00:12:13Z"},
+{"id":"r367","teacherId":"t3","className":"2SMA5","date":"2026-11-30","slotId":"matin","roomId":"elec","topic":"RLC libre","withoutTp":false,"createdAt":"2026-10-25T16:29:44Z"},
+{"id":"r454","teacherId":"t1","className":"2SMA1","date":"2026-11-30","slotId":"matin","roomId":"elec","topic":"Dipole RL","withoutTp":false,"createdAt":"2026-11-22T14:34:38Z"},
+{"id":"r470","teacherId":"t12","className":"TCS7","date":"2026-11-30","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-11-30T07:21:28Z"},
+{"id":"r439","teacherId":"t5","className":"2SP","date":"2026-11-30","slotId":"matin","roomId":"tpc","topic":"dipôle RL","withoutTp":false,"createdAt":"2026-11-17T00:12:00Z","file":{"name":"Fiche_de_TP-RL.pdf","size":101958,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=439"}},
+{"id":"r471","teacherId":"t4","className":"2SMB1","date":"2026-12-01","slotId":"matin","roomId":"chim1","topic":"DOSAGE","withoutTp":false,"createdAt":"2026-11-30T09:45:40Z","file":{"name":"TP N°4 Dosage - Régressi.pdf","size":390091,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=471"}},
+{"id":"r459","teacherId":"t8","className":"1STE1","date":"2026-12-01","slotId":"matin","roomId":"chim2","topic":"Conductivité","withoutTp":false,"createdAt":"2026-11-24T08:25:07Z"},
+{"id":"r465","teacherId":"t6","className":"2STE1","date":"2026-12-01","slotId":"matin","roomId":"elec","topic":"Dipôle RC","withoutTp":false,"createdAt":"2026-11-26T21:48:45Z","file":{"name":"TP-RC- charge et décharge.pdf","size":224226,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=465"}},
+{"id":"r441","teacherId":"t5","className":"TCS6","date":"2026-12-01","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-11-17T00:12:27Z"},
+{"id":"r451","teacherId":"t13","className":"1SM2","date":"2026-12-02","slotId":"matin","roomId":"chim1","topic":"Conductimétrie","withoutTp":false,"createdAt":"2026-11-20T20:19:40Z"},
+{"id":"r462","teacherId":"t2","className":"2SMA3","date":"2026-12-02","slotId":"matin","roomId":"chim2","topic":"Dosage acido basique","withoutTp":false,"createdAt":"2026-11-24T17:50:40Z"},
+{"id":"r466","teacherId":"t6","className":"2STE2","date":"2026-12-02","slotId":"matin","roomId":"elec","topic":"Dipôle RC","withoutTp":false,"createdAt":"2026-11-26T21:49:26Z","file":{"name":"TP-RC- charge et décharge.pdf","size":224226,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=466"}},
+{"id":"r456","teacherId":"t6","className":"1STM","date":"2026-12-03","slotId":"matin","roomId":"chim2","topic":"Suivi d'une transformation chimique","withoutTp":false,"createdAt":"2026-11-23T10:27:50Z","file":{"name":"Fiche TP3-Suivi d’une transformation chimique.pdf","size":243557,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=456"}},
+{"id":"r455","teacherId":"t1","className":"2SMA1","date":"2026-12-03","slotId":"matin","roomId":"elec","topic":"DIPOLE RL","withoutTp":false,"createdAt":"2026-11-22T14:35:33Z"},
+{"id":"r449","teacherId":"t13","className":"TCS9","date":"2026-12-03","slotId":"matin","roomId":"meca","topic":"Table +autoporteurs","withoutTp":false,"createdAt":"2026-11-20T08:58:57Z"},
+{"id":"r475","teacherId":"t5","className":"2SP","date":"2026-12-03","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-02T15:06:43Z"},
+{"id":"r448","teacherId":"t13","className":"1SM1","date":"2026-12-04","slotId":"matin","roomId":"chim1","topic":"conductrimetrie","withoutTp":false,"createdAt":"2026-11-20T08:50:52Z"},
+{"id":"r472","teacherId":"t4","className":"2SMB1","date":"2026-12-04","slotId":"matin","roomId":"chim1","topic":"DOSAGE","withoutTp":false,"createdAt":"2026-11-30T09:46:46Z"},
+{"id":"r463","teacherId":"t2","className":"2SMA3","date":"2026-12-04","slotId":"matin","roomId":"chim2","topic":"Dosage acido basique","withoutTp":false,"createdAt":"2026-11-24T17:51:03Z"},
+{"id":"r492","teacherId":"t8","className":"TCS1","date":"2026-12-14","slotId":"apres-midi","roomId":"meca","topic":"Equilibre d'un solide soumis à deux forces","withoutTp":false,"createdAt":"2026-12-13T17:56:22Z"},
+{"id":"r484","teacherId":"t5","className":"TCS5","date":"2026-12-14","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-13T11:59:52Z"},
+{"id":"r496","teacherId":"t12","className":"1SM3","date":"2026-12-14","slotId":"matin","roomId":"cours","topic":"principe d'inetie","withoutTp":false,"createdAt":"2026-12-13T21:35:34Z"},
+{"id":"r510","teacherId":"t3","className":"2SMA6","date":"2026-12-14","slotId":"matin","roomId":"chim1","topic":"","withoutTp":true,"createdAt":"2026-12-14T07:24:24Z"},
+{"id":"r497","teacherId":"t12","className":"TCS7","date":"2026-12-14","slotId":"matin","roomId":"meca","topic":"Principe d'inertie","withoutTp":false,"createdAt":"2026-12-13T21:36:57Z"},
+{"id":"r483","teacherId":"t5","className":"2SP","date":"2026-12-14","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-13T11:59:34Z"},
+{"id":"r518","teacherId":"t11","className":"TCS8","date":"2026-12-15","slotId":"apres-midi","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-12-14T23:24:52Z"},
+{"id":"r473","teacherId":"t12","className":"1SM3","date":"2026-12-15","slotId":"matin","roomId":"chim1","topic":"Conductivité conductance","withoutTp":false,"createdAt":"2026-12-01T08:12:44Z","file":{"name":"fiche de preparation du TP chimie 3.pdf","size":215396,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=473"}},
+{"id":"r493","teacherId":"t8","className":"1STE1","date":"2026-12-15","slotId":"matin","roomId":"chim2","topic":"Conductance et conductivité","withoutTp":false,"createdAt":"2026-12-13T17:57:20Z"},
+{"id":"r511","teacherId":"t7","className":"2STE3","date":"2026-12-15","slotId":"matin","roomId":"chim2","topic":"Dosage","withoutTp":false,"createdAt":"2026-12-14T09:13:53Z"},
+{"id":"r502","teacherId":"t4","className":"2SMB1","date":"2026-12-15","slotId":"matin","roomId":"elec","topic":"circuit RL et RLC","withoutTp":false,"createdAt":"2026-12-13T22:08:07Z","file":{"name":"TP Cours N°5 RL et RLC libre.pdf","size":392040,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=502"}},
+{"id":"r512","teacherId":"t6","className":"2STE1","date":"2026-12-15","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-12-14T17:33:03Z"},
+{"id":"r485","teacherId":"t5","className":"TCS6","date":"2026-12-15","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-13T12:00:07Z"},
+{"id":"r519","teacherId":"t2","className":"2SMA3","date":"2026-12-16","slotId":"matin","roomId":"elec","topic":"Rlc","withoutTp":false,"createdAt":"2026-12-15T14:17:11Z"},
+{"id":"r477","teacherId":"t13","className":"1SM2","date":"2026-12-16","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-11T10:32:33Z"},
+{"id":"r474","teacherId":"t12","className":"1SM4","date":"2026-12-17","slotId":"apres-midi","roomId":"chim1","topic":"Conductivité conductance","withoutTp":false,"createdAt":"2026-12-01T08:13:41Z"},
+{"id":"r501","teacherId":"t12","className":"1SM4","date":"2026-12-17","slotId":"apres-midi","roomId":"chim1","topic":"Mesure de conductivité","withoutTp":false,"createdAt":"2026-12-13T21:56:23Z","file":{"name":"fiche de preparation du TP chimie 3.pdf","size":215396,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=501"}},
+{"id":"r513","teacherId":"t9","className":"TCS4","date":"2026-12-17","slotId":"apres-midi","roomId":"meca","topic":"Principe d'inertie","withoutTp":false,"createdAt":"2026-12-14T21:25:15Z"},
+{"id":"r507","teacherId":"t1","className":"2SMA1","date":"2026-12-17","slotId":"matin","roomId":"chim1","topic":"Le dosage acido basique","withoutTp":false,"createdAt":"2026-12-14T06:15:50Z"},
+{"id":"r476","teacherId":"t6","className":"1STM","date":"2026-12-17","slotId":"matin","roomId":"chim2","topic":"Conductivité et la conductance","withoutTp":false,"createdAt":"2026-12-10T11:27:05Z"},
+{"id":"r478","teacherId":"t13","className":"TCS9","date":"2026-12-17","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-11T10:33:48Z"},
+{"id":"r494","teacherId":"t8","className":"1STE2","date":"2026-12-18","slotId":"matin","roomId":"chim2","topic":"Conductane et conductivité","withoutTp":false,"createdAt":"2026-12-13T17:58:27Z"},
+{"id":"r503","teacherId":"t4","className":"2SMB1","date":"2026-12-18","slotId":"matin","roomId":"elec","topic":"circuit RL et RLC","withoutTp":false,"createdAt":"2026-12-13T22:09:01Z","file":{"name":"TP Cours N°5 RL et RLC libre.pdf","size":392040,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=503"}},
+{"id":"r479","teacherId":"t13","className":"1SM1","date":"2026-12-18","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-11T10:34:51Z"},
+{"id":"r520","teacherId":"t3","className":"2SMA5","date":"2026-12-19","slotId":"matin","roomId":"chim1","topic":"Dosage - Régressi","withoutTp":false,"createdAt":"2026-12-17T16:45:28Z","file":{"name":"TP N°4 Dosage - Régressi.pdf","size":387534,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=520"}},
+{"id":"r514","teacherId":"t9","className":"TCS3","date":"2026-12-19","slotId":"matin","roomId":"meca","topic":"Principe d'inertie","withoutTp":false,"createdAt":"2026-12-14T21:26:26Z"},
+{"id":"r495","teacherId":"t8","className":"TCS1","date":"2026-12-21","slotId":"apres-midi","roomId":"meca","topic":"deux forces","withoutTp":false,"createdAt":"2026-12-13T17:59:44Z"},
+{"id":"r486","teacherId":"t5","className":"TCS5","date":"2026-12-21","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-13T12:00:50Z"},
+{"id":"r504","teacherId":"t11","className":"1SM5","date":"2026-12-21","slotId":"matin","roomId":"chim1","topic":"","withoutTp":true,"createdAt":"2026-12-13T23:08:01Z"},
+{"id":"r521","teacherId":"t3","className":"2SMA6","date":"2026-12-21","slotId":"matin","roomId":"chim1","topic":"Dosage - Régressi","withoutTp":false,"createdAt":"2026-12-17T16:46:30Z","file":{"name":"TP N°4 Dosage - Régressi.pdf","size":387534,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=521"}},
+{"id":"r508","teacherId":"t1","className":"2SMA1","date":"2026-12-21","slotId":"matin","roomId":"chim2","topic":"Le dosage acidobasique","withoutTp":false,"createdAt":"2026-12-14T06:16:41Z"},
+{"id":"r498","teacherId":"t12","className":"TCS7","date":"2026-12-21","slotId":"matin","roomId":"meca","topic":"Principe d'inertie","withoutTp":false,"createdAt":"2026-12-13T21:39:18Z"},
+{"id":"r505","teacherId":"t11","className":"TCS8","date":"2026-12-22","slotId":"apres-midi","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-12-13T23:08:47Z"},
+{"id":"r499","teacherId":"t12","className":"1SM3","date":"2026-12-22","slotId":"matin","roomId":"cours","topic":"Mesure de conductance","withoutTp":false,"createdAt":"2026-12-13T21:40:37Z"},
+{"id":"r536","teacherId":"t6","className":"1STM","date":"2026-12-22","slotId":"matin","roomId":"chim1","topic":"TP - Cours titrage acidobasique","withoutTp":false,"createdAt":"2026-12-20T21:51:52Z","file":{"name":"Fiche TP-Cours titrage acidobasique.pdf","size":338877,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=536"}},
+{"id":"r526","teacherId":"t8","className":"1STE1","date":"2026-12-22","slotId":"matin","roomId":"chim2","topic":"Conductimetrie","withoutTp":false,"createdAt":"2026-12-19T18:57:47Z"},
+{"id":"r490","teacherId":"t7","className":"2STE3","date":"2026-12-22","slotId":"matin","roomId":"elec","topic":"RC","withoutTp":false,"createdAt":"2026-12-13T13:45:10Z"},
+{"id":"r540","teacherId":"t5","className":"TCS6","date":"2026-12-22","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-12-22T00:35:33Z"},
+{"id":"r487","teacherId":"t5","className":"TCS6","date":"2026-12-22","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-13T12:01:02Z"},
+{"id":"r538","teacherId":"t4","className":"2SMB1","date":"2026-12-22","slotId":"matin","roomId":"tpc","topic":"RLC libre","withoutTp":false,"createdAt":"2026-12-20T22:28:12Z","file":{"name":"TP Cours N°5 RL et RLC libre.pdf","size":392040,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=538"}},
+{"id":"r506","teacherId":"t11","className":"1SM6","date":"2026-12-23","slotId":"matin","roomId":"chim1","topic":"","withoutTp":true,"createdAt":"2026-12-13T23:09:29Z"},
+{"id":"r528","teacherId":"t6","className":"2STE2","date":"2026-12-23","slotId":"matin","roomId":"chim1","topic":"TP - Cours titrage acidobasique","withoutTp":false,"createdAt":"2026-12-20T11:04:20Z","file":{"name":"Fiche TP-Cours titrage acidobasique.pdf","size":338877,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=528"}},
+{"id":"r515","teacherId":"t9","className":"1SC EXP","date":"2026-12-23","slotId":"matin","roomId":"chim2","topic":"Conductimetrie","withoutTp":false,"createdAt":"2026-12-14T21:40:20Z","file":{"name":"TP-Cours Fiche.pdf","size":250392,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=515"}},
+{"id":"r524","teacherId":"t2","className":"2SMA3","date":"2026-12-23","slotId":"matin","roomId":"elec","topic":"Les oscillations forcées","withoutTp":false,"createdAt":"2026-12-18T09:57:24Z"},
+{"id":"r480","teacherId":"t13","className":"1SM1","date":"2026-12-23","slotId":"matin","roomId":"meca","topic":"Interactions électrostatiques - champs électrostatiques","withoutTp":false,"createdAt":"2026-12-11T10:38:14Z"},
+{"id":"r500","teacherId":"t12","className":"1SM4","date":"2026-12-24","slotId":"apres-midi","roomId":"chim1","topic":"Mesure de conductance et de conductivité","withoutTp":false,"createdAt":"2026-12-13T21:42:17Z"},
+{"id":"r516","teacherId":"t9","className":"TCS4","date":"2026-12-24","slotId":"apres-midi","roomId":"meca","topic":"Equilibre d’un corps soumis à deux forces","withoutTp":false,"createdAt":"2026-12-14T21:50:36Z","file":{"name":"Fiche préparation TP ressort- Poussée d'Archimède.pdf","size":160375,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=516"}},
+{"id":"r529","teacherId":"t6","className":"1STM","date":"2026-12-24","slotId":"matin","roomId":"chim2","topic":"mesure de la conductivité et la conductance","withoutTp":false,"createdAt":"2026-12-20T11:05:08Z","file":{"name":"Fiche de préparation de TP la conductivité et la conductance.pdf","size":296752,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=529"}},
+{"id":"r509","teacherId":"t1","className":"2SMA1","date":"2026-12-24","slotId":"matin","roomId":"elec","topic":"Le dipole RLC","withoutTp":false,"createdAt":"2026-12-14T06:17:18Z"},
+{"id":"r482","teacherId":"t13","className":"TCS9","date":"2026-12-24","slotId":"matin","roomId":"meca","topic":"Equilibre 3 forces","withoutTp":false,"createdAt":"2026-12-11T10:40:46Z"},
+{"id":"r542","teacherId":"t10","className":"TCS2","date":"2026-12-24","slotId":"matin","roomId":"opti","topic":"2 force","withoutTp":false,"createdAt":"2026-12-23T22:38:10Z"},
+{"id":"r541","teacherId":"t4","className":"2SMB1","date":"2026-12-24","slotId":"matin","roomId":"tpc","topic":"RLC","withoutTp":false,"createdAt":"2026-12-23T22:35:58Z"},
+{"id":"r525","teacherId":"t2","className":"2SMA4","date":"2026-12-25","slotId":"matin","roomId":"elec","topic":"Les oscillations forcées","withoutTp":false,"createdAt":"2026-12-18T10:01:08Z"},
+{"id":"r481","teacherId":"t13","className":"1SM2","date":"2026-12-25","slotId":"matin","roomId":"meca","topic":"Interactions électrostatiques - champs électrostatiques","withoutTp":false,"createdAt":"2026-12-11T10:39:18Z"},
+{"id":"r543","teacherId":"t10","className":"1SM7","date":"2026-12-25","slotId":"matin","roomId":"opti","topic":"1","withoutTp":false,"createdAt":"2026-12-25T07:53:42Z"},
+{"id":"r539","teacherId":"t4","className":"2SMB1","date":"2026-12-25","slotId":"matin","roomId":"tpc","topic":"RLC libre","withoutTp":false,"createdAt":"2026-12-20T22:29:20Z","file":{"name":"TP Cours N°5 RL et RLC libre.pdf","size":392040,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=539"}},
+{"id":"r522","teacherId":"t3","className":"2SMA5","date":"2026-12-26","slotId":"matin","roomId":"cours","topic":"RLC en regime libre","withoutTp":false,"createdAt":"2026-12-17T16:48:56Z"},
+{"id":"r517","teacherId":"t9","className":"TCS3","date":"2026-12-26","slotId":"matin","roomId":"meca","topic":"Equilibre d’un corps soumis à deux forces","withoutTp":false,"createdAt":"2026-12-14T21:51:16Z","file":{"name":"Fiche préparation TP ressort- Poussée d'Archimède.pdf","size":160375,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=517"}},
+{"id":"r563","teacherId":"t5","className":"TCS5","date":"2026-12-28","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-27T20:43:22Z"},
+{"id":"r556","teacherId":"t11","className":"1SM5","date":"2026-12-28","slotId":"matin","roomId":"chim1","topic":"","withoutTp":true,"createdAt":"2026-12-26T22:10:31Z"},
+{"id":"r523","teacherId":"t3","className":"2SMA6","date":"2026-12-28","slotId":"matin","roomId":"elec","topic":"RLC en regime libre","withoutTp":false,"createdAt":"2026-12-17T16:49:32Z","file":{"name":"TP Cours N°6 RLC libre.pdf","size":529384,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=523"}},
+{"id":"r559","teacherId":"t1","className":"2SMA1","date":"2026-12-28","slotId":"matin","roomId":"elec","topic":"Rlc libre","withoutTp":false,"createdAt":"2026-12-27T14:11:26Z"},
+{"id":"r569","teacherId":"t12","className":"TCS7","date":"2026-12-28","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-12-27T21:58:14Z"},
+{"id":"r557","teacherId":"t11","className":"TCS8","date":"2026-12-29","slotId":"apres-midi","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-12-26T22:11:32Z"},
+{"id":"r564","teacherId":"t5","className":"TCS6","date":"2026-12-29","slotId":"matin","roomId":"chim2","topic":"","withoutTp":true,"createdAt":"2026-12-27T20:45:45Z"},
+{"id":"r491","teacherId":"t7","className":"2STE3","date":"2026-12-29","slotId":"matin","roomId":"elec","topic":"RL","withoutTp":false,"createdAt":"2026-12-13T13:45:36Z"},
+{"id":"r561","teacherId":"t6","className":"1STM","date":"2026-12-29","slotId":"matin","roomId":"elec","topic":"Charge et décharge de condensateur","withoutTp":false,"createdAt":"2026-12-27T16:22:09Z","file":{"name":"TP-RC- charge et décharge.pdf","size":225576,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=561"}},
+{"id":"r570","teacherId":"t4","className":"2SMB1","date":"2026-12-29","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-12-28T11:58:35Z"},
+{"id":"r554","teacherId":"t12","className":"1SM3","date":"2026-12-29","slotId":"matin","roomId":"opti","topic":"Champ electrostatique","withoutTp":false,"createdAt":"2026-12-26T09:34:30Z"},
+{"id":"r551","teacherId":"t3","className":"2SMA6","date":"2026-12-29","slotId":"matin","roomId":"tpc","topic":"RLC libre","withoutTp":false,"createdAt":"2026-12-25T20:44:27Z","file":{"name":"TP Cours N°6 RLC libre.pdf","size":529384,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=551"}},
+{"id":"r558","teacherId":"t11","className":"1SM6","date":"2026-12-30","slotId":"matin","roomId":"chim1","topic":"","withoutTp":true,"createdAt":"2026-12-26T22:12:10Z"},
+{"id":"r531","teacherId":"t6","className":"2STE2","date":"2026-12-30","slotId":"matin","roomId":"elec","topic":"Charge et décharge de condensateur","withoutTp":false,"createdAt":"2026-12-20T11:08:46Z","file":{"name":"TP-RC- charge et décharge.pdf","size":225576,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=531"}},
+{"id":"r544","teacherId":"t13","className":"1SM2","date":"2026-12-30","slotId":"matin","roomId":"meca","topic":"champ électrique","withoutTp":false,"createdAt":"2026-12-25T17:08:18Z"},
+{"id":"r560","teacherId":"t1","className":"2SMA1","date":"2026-12-31","slotId":"matin","roomId":"elec","topic":"RLC libre","withoutTp":false,"createdAt":"2026-12-27T14:12:26Z"},
+{"id":"r545","teacherId":"t13","className":"TCS9","date":"2026-12-31","slotId":"matin","roomId":"meca","topic":"Equilibre sous 3 forces","withoutTp":false,"createdAt":"2026-12-25T17:09:37Z"},
+{"id":"r555","teacherId":"t12","className":"1SM4","date":"2026-12-31","slotId":"matin","roomId":"opti","topic":"Champ electrostatique","withoutTp":false,"createdAt":"2026-12-26T09:35:09Z"},
+{"id":"r562","teacherId":"t6","className":"1STM","date":"2026-12-31","slotId":"matin","roomId":"tpc","topic":"L'énergie mécanique","withoutTp":false,"createdAt":"2026-12-27T16:25:50Z"},
+{"id":"r565","teacherId":"t5","className":"TCS5","date":"2027-01-04","slotId":"apres-midi","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-27T20:46:50Z"},
+{"id":"r550","teacherId":"t3","className":"2SMA5","date":"2027-01-04","slotId":"matin","roomId":"elec","topic":"RLC","withoutTp":false,"createdAt":"2026-12-25T20:36:37Z","file":{"name":"TP Cours N°6 RLC libre.pdf","size":529384,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=550"}},
+{"id":"r488","teacherId":"t7","className":"2STE3","date":"2027-01-05","slotId":"matin","roomId":"elec","topic":"RC","withoutTp":false,"createdAt":"2026-12-13T13:42:50Z"},
+{"id":"r489","teacherId":"t7","className":"2STE3","date":"2027-01-05","slotId":"matin","roomId":"elec","topic":"RC","withoutTp":false,"createdAt":"2026-12-13T13:44:36Z"},
+{"id":"r566","teacherId":"t5","className":"TCS6","date":"2027-01-05","slotId":"matin","roomId":"meca","topic":"","withoutTp":true,"createdAt":"2026-12-27T20:47:37Z"},
+{"id":"r534","teacherId":"t6","className":"2STE1","date":"2027-01-05","slotId":"matin","roomId":"tpc","topic":"Dipôle RL","withoutTp":false,"createdAt":"2026-12-20T11:11:52Z"},
+{"id":"r549","teacherId":"t3","className":"2SMA6","date":"2027-01-05","slotId":"matin","roomId":"tpc","topic":"RLC","withoutTp":false,"createdAt":"2026-12-25T20:36:01Z","file":{"name":"TP Cours N°6 RLC libre.pdf","size":529384,"url":"https://tp-salles-2026-2027.a-elfarrouji.chatgpt.site/api/reservations/file?id=549"}},
+{"id":"r533","teacherId":"t6","className":"2STE2","date":"2027-01-06","slotId":"matin","roomId":"elec","topic":"Dipôle RL","withoutTp":false,"createdAt":"2026-12-20T11:11:09Z"},
+{"id":"r546","teacherId":"t13","className":"1SM1","date":"2027-01-06","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-25T17:13:37Z"},
+{"id":"r537","teacherId":"t6","className":"1STM","date":"2027-01-07","slotId":"matin","roomId":"elec","topic":"Transfert d’énergie dans un circuit électrique","withoutTp":false,"createdAt":"2026-12-20T22:00:30Z"},
+{"id":"r547","teacherId":"t13","className":"TCS9","date":"2027-01-07","slotId":"matin","roomId":"tpc","topic":"","withoutTp":true,"createdAt":"2026-12-25T17:14:35Z"},
+{"id":"r548","teacherId":"t13","className":"1SM1","date":"2027-01-08","slotId":"matin","roomId":"meca","topic":"Champ électrostatique","withoutTp":false,"createdAt":"2026-12-25T17:15:42Z"},
+{"id":"r552","teacherId":"t3","className":"2SMA5","date":"2027-01-18","slotId":"matin","roomId":"elec","topic":"Modulation démodulation","withoutTp":false,"createdAt":"2026-12-25T20:59:40Z"},
+{"id":"r553","teacherId":"t3","className":"2SMA6","date":"2027-01-19","slotId":"matin","roomId":"elec","topic":"Modulation démodulation","withoutTp":false,"createdAt":"2026-12-25T21:01:11Z"},
+{"id":"r567","teacherId":"t6","className":"2STE1","date":"2027-01-19","slotId":"matin","roomId":"tpc","topic":"RLC","withoutTp":false,"createdAt":"2026-12-27T20:53:28Z"},
+{"id":"r568","teacherId":"t6","className":"2STE2","date":"2027-01-20","slotId":"matin","roomId":"elec","topic":"RLC","withoutTp":false,"createdAt":"2026-12-27T20:53:51Z"}
+ ]
+}
